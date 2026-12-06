@@ -18,6 +18,7 @@
 --ease:cubic-bezier(.2,.7,.2,1)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:64px}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 body::before{content:"";position:fixed;inset:0;background:var(--grain);opacity:.18;pointer-events:none;z-index:100;mix-blend-mode:multiply}
@@ -84,6 +85,23 @@ nav.top .menu a:hover,nav.top .menu a:focus-visible{background:color-mix(in srgb
 .nosite a{display:flex;gap:10px;text-decoration:none;font:500 14px/1.4 "Space Grotesk",sans-serif;padding:6px 0}
 .nosite a span{font:600 12px/1.6 "IBM Plex Mono",monospace;color:var(--acc)}
 .nosite a:hover{color:var(--acc)}
+
+.lmap{aspect-ratio:800/460;background:var(--sheet);position:relative;z-index:0}
+.lmap .leaflet-tile-pane{filter:sepia(.9) hue-rotate(165deg) saturate(1.5) brightness(.97) contrast(.92)}
+.lmap::after{content:"";position:absolute;inset:0;background:var(--grain);opacity:.3;mix-blend-mode:multiply;pointer-events:none;z-index:450}
+.lmap .leaflet-control-attribution{font:400 10px Inter,sans-serif;background:rgba(241,237,228,.85)}
+.lmap .leaflet-control-zoom a{color:#1d1c19;font-family:"IBM Plex Mono",monospace}
+.lpin{background:none;border:0}
+.lpin b{display:flex;align-items:center;justify-content:center;height:30px;padding:0 9px;border-radius:15px;background:var(--acc);color:#fff;font:700 12px "IBM Plex Mono",monospace;white-space:nowrap;box-shadow:0 0 0 5px color-mix(in srgb,var(--acc) 25%,transparent);transform:translate(-50%,-50%);width:max-content}
+.leaflet-tooltip.ltip{background:#1d1c19;color:#f1ede4;border:0;border-radius:0;padding:8px 11px;font:400 12px/1.4 Inter,sans-serif;box-shadow:none}
+.leaflet-tooltip.ltip::before{border-top-color:#1d1c19}
+.ltip em{display:block;font:600 10px "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;font-style:normal;color:#c9c4b3;margin-bottom:2px}
+.views{display:grid;gap:6px}
+.views p{margin:0 0 4px;font-size:11px;letter-spacing:.12em;color:var(--mute)}
+.views button{appearance:none;display:flex;justify-content:space-between;align-items:baseline;gap:10px;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:12px 2px;font:500 17px "Space Grotesk",sans-serif;color:var(--ink);cursor:pointer;min-height:44px}
+.views button small{font:400 11px "IBM Plex Mono",monospace;color:var(--mute)}
+.views button:hover,.views button[aria-pressed=true]{color:var(--acc)}
+.views button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 
 /* ---------- the file stack ---------- */
 .stack{display:flex;height:clamp(560px,calc(100svh - 52px),900px);padding-right:28px;isolation:isolate}
@@ -191,6 +209,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .lab{writing-mode:horizontal-tb;flex-direction:column;top:50%;transform:translateY(-50%);left:62px;gap:4px}
   .no{bottom:auto;top:50%;transform:translateY(-50%);left:16px;font-size:22px}
   .intro-strip .wrap,.intro,.tx,.mapgrid{grid-template-columns:minmax(0,1fr)}
+  .lmap{aspect-ratio:4/5}
   .lbw{display:none}
   .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
   .about .cols{grid-template-columns:minmax(0,1fr)}
@@ -305,7 +324,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <section class="sites" id="map"><div class="wrap">
   <div class="sec-h"><h2>Sites</h2><span>Where the work happened · tap a number to open the project</span></div>
-  <div class="mapgrid">
+  <div class="mapgrid map-fallback">
     <div class="tainan rv"><div class="maphead mono"><span>TAINAN, TAIWAN</span><span>schematic · not to scale</span></div><div class="mapbox"><svg viewBox="0 0 800 420" aria-hidden="true" class="mapart">
 <path d="M58 0 C46 70 40 120 44 170 C48 230 36 300 30 420" class="coast"/>
 <text x="10" y="300" class="lbl" transform="rotate(-90 14 300)">TAIWAN STRAIT</text>
@@ -330,6 +349,21 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <a href="#thermal-tectonics"><span>08</span>Thermal Tectonics — street-house typology</a></div>
     </div>
   </div>
+
+  <div class="mapgrid map-live" hidden>
+    <div class="rv"><div class="maphead mono"><span id="lmap-title">TAINAN, TAIWAN</span><span>drag · zoom · tap a number</span></div><div id="lmap" class="lmap" role="region" aria-label="Map of project sites"></div></div>
+    <div class="side">
+      <div class="views rv"><p class="mono">JUMP TO</p>
+        <button type="button" data-view="tainan">Tainan <small>7 projects</small></button>
+        <button type="button" data-view="venice">Venice <small>05 Living Cells</small></button>
+        <button type="button" data-view="berlin">Berlin <small>04 case study</small></button></div>
+      <div class="nosite rv"><p class="mono">NO FIXED SITE</p>
+        <a href="#the-cube"><span>03</span>The Cube — material studies</a>
+        <a href="#punch-and-clip"><span>07</span>Punch &amp; Clip — object transformation</a>
+        <a href="#thermal-tectonics"><span>08</span>Thermal Tectonics — street-house typology</a></div>
+    </div>
+  </div>
+  <script type="application/json" id="sites-data">[{"lat": 22.9955, "lon": 120.208, "place": "Fudingjin — by Tainan Hospital", "nums": "01 · 02", "title": "Historical Imagination of Fudingjin / Finding My Place", "href": "#fudingjin"}, {"lat": 23.0125, "lon": 120.205, "place": "Yongxiang, North District", "nums": "06", "title": "The Sanctuary of Withdrawal", "href": "#sanctuary"}, {"lat": 22.9977, "lon": 120.1955, "place": "Xinyi Street — site and exhibition", "nums": "04", "title": "A Teahouse beneath the Sky", "href": "#teahouse"}, {"lat": 22.9905, "lon": 120.2042, "place": "Confucius Temple", "nums": "09 · 10", "title": "The Body as Key / Run in the Classroom", "href": "#body-as-key"}, {"lat": 23.001, "lon": 120.161, "place": "Anping old settlement", "nums": "11", "title": "Anping: Brick by Brick", "href": "#anping"}, {"lat": 45.4357, "lon": 12.3428, "place": "Venice — S. Giovanni Nuovo", "nums": "05", "title": "Living Cells", "href": "#living-cells"}, {"lat": 52.5021, "lon": 13.3953, "place": "Berlin — Jewish Museum (case study)", "nums": "04", "title": "A Teahouse beneath the Sky", "href": "#teahouse"}]</script>
 </div></section>
 
 <div class="wrap" id="works">
@@ -463,6 +497,48 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   }
   document.addEventListener('click', () => document.querySelectorAll('.dd.open').forEach((o) => { o.classList.remove('open'); o.querySelector('button').setAttribute('aria-expanded', false); }));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') document.querySelectorAll('.dd.open').forEach((o) => { o.classList.remove('open'); const b = o.querySelector('button'); b.setAttribute('aria-expanded', false); b.focus(); }); });
+  // live map: loads Leaflet + CARTO tiles; if anything fails the hand-drawn schematic stays
+  (function () {
+    const live = document.querySelector('.map-live'), fall = document.querySelector('.map-fallback');
+    const data = JSON.parse(document.getElementById('sites-data').textContent);
+    if (!live) return;
+    const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+    const js = document.createElement('script'); js.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+    js.onload = () => {
+      try {
+        const L = window.L;
+        live.hidden = false; fall.hidden = true;
+        const map = L.map('lmap', { scrollWheelZoom: false, zoomSnap: 0.25, attributionControl: true });
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png', {
+          maxZoom: 19, subdomains: 'abcd',
+          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
+        }).addTo(map);
+        const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+        for (const p of data) {
+          const m = L.marker([p.lat, p.lon], { icon: L.divIcon({ className: 'lpin', html: '<b>' + esc(p.nums) + '</b>', iconSize: [0, 0] }), keyboard: true, title: p.place + ': ' + p.title, riseOnHover: true }).addTo(map);
+          m.bindTooltip('<em>' + esc(p.place) + '</em>' + esc(p.title), { direction: 'top', offset: [0, -18], className: 'ltip' });
+          m.on('click', () => { location.hash = p.href; });
+          m.on('keypress', (e) => { if (e.originalEvent.key === 'Enter') location.hash = p.href; });
+        }
+        const tainan = L.latLngBounds(data.filter((p) => p.lon > 100).map((p) => [p.lat, p.lon])).pad(0.18);
+        const views = { tainan: ['TAINAN, TAIWAN', () => map.flyToBounds(tainan, { duration: 1.2 })],
+                        venice: ['VENICE, ITALY', () => map.flyTo([45.4357, 12.3428], 16, { duration: 1.6 })],
+                        berlin: ['BERLIN, GERMANY', () => map.flyTo([52.5021, 13.3953], 16, { duration: 1.6 })] };
+        map.fitBounds(tainan);
+        const title = document.getElementById('lmap-title');
+        document.querySelectorAll('.views button').forEach((b) => {
+          b.setAttribute('aria-pressed', b.dataset.view === 'tainan');
+          b.addEventListener('click', () => {
+            document.querySelectorAll('.views button').forEach((x) => x.setAttribute('aria-pressed', x === b));
+            title.textContent = views[b.dataset.view][0]; views[b.dataset.view][1]();
+          });
+        });
+        map.on('focus', () => map.scrollWheelZoom.enable()); map.on('blur', () => map.scrollWheelZoom.disable());
+      } catch (e) { live.hidden = true; fall.hidden = false; }
+    };
+    js.onerror = () => {};
+    document.head.append(css, js);
+  })();
   const items = document.querySelectorAll('.rv');
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     document.documentElement.classList.add('js');
