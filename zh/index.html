@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>張詠晴 Yung-Ching Chang — 建築作品集</title>
+<meta name="description" content="張詠晴（Yung-Ching Chang）建築作品集，國立成功大學建築學系，2024–2026 年作品。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: an architect's archive — quiet, tactile, in order.
+   IDEA: a drawer of index files; each project is a coloured divider with a tab.
+   PICTURE: muted paper dividers with grain, a project image surfacing as you open one.
+   COLOUR and TYPE: paper, graphite, sage, slate, tan; one orange signal. Space Grotesk, Inter, Plex Mono labels.
+   LAYOUT: the file stack opens the site; projects follow in time, split by year. */
+:root{color-scheme:light dark;/* PALETTE — paper & graphite base; year families sage / clay / slate; one burnt-orange signal */--paper:light-dark(#f2efe8,#161513);--sheet:light-dark(#e7e2d7,#e7e2d7);--ink:light-dark(#1e1d1a,#ece8df);--mute:light-dark(#6b675e,#a19d92);--line:light-dark(#d5cfc2,#34322d);--acc:#e0521e;--sage:#8a8d78;--clay:#b0957a;--slate:#949da4;--graphite:#2b2a26;--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .09 0 0 0 0 .07 0 0 0 .7 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+--ease:cubic-bezier(.2,.7,.2,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 Inter,"Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;background:var(--grain);opacity:.18;pointer-events:none;z-index:100;mix-blend-mode:multiply}
+a{color:inherit}
+a:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+h1,h2,h3,.pn,.no{font-family:"Space Grotesk","Noto Sans TC",Inter,sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+
+/* progress line */
+.progress{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--acc);transform-origin:0 50%;transform:scaleX(0);z-index:60}
+@supports (animation-timeline: scroll()){.progress{animation:grow linear both;animation-timeline:scroll(root)}@keyframes grow{to{transform:scaleX(1)}}}
+
+nav.top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;gap:16px;min-height:52px;flex-wrap:wrap;max-width:none}
+.brand{font:600 13px "IBM Plex Mono",monospace;letter-spacing:.08em;text-decoration:none;margin-right:auto;text-transform:uppercase}
+nav.top .links{display:flex;gap:2px;flex-wrap:wrap;align-items:center}
+nav.top .links a{text-decoration:none;font:500 12px "IBM Plex Mono",monospace;padding:10px 7px;color:var(--mute)}
+nav.top .links a:hover{color:var(--acc)}
+nav.top .links a.big{color:var(--ink);letter-spacing:.06em;text-transform:uppercase}
+
+.dd{position:relative}
+.dd button{appearance:none;border:0;background:none;color:var(--ink);font:500 12px "IBM Plex Mono",monospace;letter-spacing:.06em;padding:10px 9px;cursor:pointer;display:inline-flex;gap:6px;align-items:center;min-height:40px}
+.dd button i{font-style:normal;font-size:9px;transition:transform .3s var(--ease)}
+.dd button:hover,.dd button[aria-expanded=true]{color:var(--acc)}
+.dd button[aria-expanded=true] i{transform:rotate(180deg)}
+.dd button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.menu{position:absolute;right:0;top:calc(100% + 6px);min-width:300px;max-height:min(70vh,calc(100svh - 90px));overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent;background:var(--paper);border:1px solid var(--line);box-shadow:0 18px 40px -18px rgba(0,0,0,.45);padding:6px;display:grid;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .25s var(--ease),transform .25s var(--ease),visibility .25s;z-index:70}
+.menu::before{content:"";position:absolute;inset:0;background:var(--grain);opacity:.25;mix-blend-mode:multiply;pointer-events:none}
+.dd.open .menu{opacity:1;visibility:visible;transform:none}
+nav.top .menu a{display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:8px;padding:7px 10px;text-decoration:none;font:500 14px/1.3 "Space Grotesk",sans-serif;color:var(--ink);letter-spacing:0;text-transform:none;border-radius:2px}
+nav.top .menu a span{grid-row:span 2;font:600 12px/1.6 "IBM Plex Mono",monospace;color:var(--acc)}
+nav.top .menu a small{font:400 11px/1.4 "IBM Plex Mono",monospace;color:var(--mute)}
+nav.top .menu a:hover,nav.top .menu a:focus-visible{background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.menu,.dd button i,.pin b,.pin .tip{transition:none}}
+
+.lbw{font-size:11px;color:var(--mute);letter-spacing:.1em;text-transform:uppercase;margin-right:2px}
+.menu .mh{position:sticky;top:-6px;z-index:1;background:var(--paper);margin:0;padding:8px 10px 4px;font:600 10px "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.menu::-webkit-scrollbar{width:6px}.menu::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
+/* ---------- sites map ---------- */
+.sites{padding:clamp(24px,4vw,56px) 0 0}
+.mapgrid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:18px}
+.maphead{display:flex;justify-content:space-between;gap:12px;font-size:11px;letter-spacing:.12em;color:var(--mute);padding:0 0 8px}
+.mapbox,.eubox{position:relative;background:var(--sheet);color:var(--graphite);overflow:hidden}
+.mapbox{aspect-ratio:800/420}.eubox{aspect-ratio:300/260}
+.mapbox::after,.eubox::after{content:"";position:absolute;inset:0;background:var(--grain);opacity:.35;mix-blend-mode:multiply;pointer-events:none}
+.mapart{position:absolute;inset:0;width:100%;height:100%}
+.mapart .coast{fill:none;stroke:var(--graphite);stroke-width:1.6}
+.mapart .canal{fill:none;stroke:var(--slate);stroke-width:5;stroke-linecap:round;opacity:.55}
+.mapart .rail{fill:none;stroke:var(--graphite);stroke-width:1.2;stroke-dasharray:6 5;opacity:.6}
+.mapart .old{fill:#d8cfbd;stroke:var(--graphite);stroke-width:.8;stroke-dasharray:2 3}
+.mapart .stn{fill:var(--graphite)}
+.mapart .lbl{font:500 10px "IBM Plex Mono",monospace;letter-spacing:.14em;fill:#6b675e}
+.pin{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);z-index:2;text-decoration:none;color:#fff}
+.pin b{display:flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 9px;border-radius:17px;background:var(--acc);font:700 12px "IBM Plex Mono",monospace;box-shadow:0 0 0 5px color-mix(in srgb,var(--acc) 25%,transparent);transition:transform .3s var(--ease);white-space:nowrap}
+.pin:hover b,.pin:focus-visible b{transform:scale(1.12)}
+.pin .tip{position:absolute;left:50%;bottom:calc(100% + 12px);transform:translate(-50%,6px);width:max-content;max-width:220px;background:var(--graphite);color:#f2efe8;padding:8px 11px;font:400 12px/1.4 Inter,sans-serif;opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s;pointer-events:none}
+.pin .tip em{display:block;font:600 10px "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;font-style:normal;color:#c3c4b0;margin-bottom:2px}
+.pin:hover .tip,.pin:focus-visible .tip{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.farlbl{position:absolute;right:calc(7% + 26px);top:9%;transform:translateY(-50%);font-size:10px;letter-spacing:.14em;color:#6b675e;z-index:1}
+.city{position:absolute;left:var(--x);top:var(--y);transform:translate(26px,-50%);font-size:10px;letter-spacing:.14em;color:#6b675e;z-index:1}
+.side{display:flex;flex-direction:column;gap:18px}
+.nosite{border-top:1.5px solid var(--ink);padding-top:10px;display:grid;gap:4px}
+.nosite p{margin:0 0 4px;font-size:11px;letter-spacing:.12em;color:var(--mute)}
+.nosite a{display:flex;gap:10px;text-decoration:none;font:500 14px/1.4 "Space Grotesk",sans-serif;padding:6px 0}
+.nosite a span{font:600 12px/1.6 "IBM Plex Mono",monospace;color:var(--acc)}
+.nosite a:hover{color:var(--acc)}
+
+.lmap{aspect-ratio:800/460;background:var(--sheet);position:relative;z-index:0}
+.lmap .leaflet-tile-pane{filter:grayscale(1) sepia(.35) hue-rotate(165deg) saturate(.9) brightness(1.02) contrast(1.05)}
+.lmap.osm .leaflet-tile-pane{filter:grayscale(1) sepia(.35) hue-rotate(165deg) saturate(.9) contrast(.85) brightness(1.08)}
+.lmap::after{content:"";position:absolute;inset:0;background:var(--grain);opacity:.3;mix-blend-mode:multiply;pointer-events:none;z-index:450}
+.lmap .leaflet-control-attribution{font:400 10px Inter,sans-serif;background:rgba(242,239,232,.85)}
+.lmap .leaflet-control-zoom a{color:var(--graphite);font-family:"IBM Plex Mono",monospace}
+.lpin{background:none;border:0}
+.lpin b{display:flex;align-items:center;justify-content:center;height:30px;padding:0 9px;border-radius:15px;background:var(--acc);color:#fff;font:700 12px "IBM Plex Mono",monospace;white-space:nowrap;box-shadow:0 0 0 5px color-mix(in srgb,var(--acc) 25%,transparent);transform:translate(-50%,-50%);width:max-content}
+.leaflet-tooltip.ltip{background:var(--graphite);color:#f2efe8;border:0;border-radius:0;padding:8px 11px;font:400 12px/1.4 Inter,sans-serif;box-shadow:none}
+.leaflet-tooltip.ltip::before{border-top-color:var(--graphite)}
+.ltip em{display:block;font:600 10px "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;font-style:normal;color:#c3c4b0;margin-bottom:2px}
+.views{display:grid;gap:6px}
+.views p{margin:0 0 4px;font-size:11px;letter-spacing:.12em;color:var(--mute)}
+.views button{appearance:none;display:flex;justify-content:space-between;align-items:baseline;gap:10px;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:12px 2px;font:500 17px "Space Grotesk",sans-serif;color:var(--ink);cursor:pointer;min-height:44px}
+.views button small{font:400 11px "IBM Plex Mono",monospace;color:var(--mute)}
+.views button:hover,.views button[aria-pressed=true]{color:var(--acc)}
+.views button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+
+nav.top .menu a[aria-current=true]{color:var(--acc)}
+.ddl .menu{min-width:250px}
+.ddl button span{font-size:13px;letter-spacing:0}.ddl button em{font-style:normal}
+
+/* ---------- the file stack ---------- */
+.stack{display:flex;height:clamp(560px,calc(100svh - 52px),900px);padding-right:28px;isolation:isolate}
+.spine{position:relative;flex:0 0 clamp(260px,25vw,360px);background:var(--graphite);color:#f2efe8;z-index:60;display:flex;flex-direction:column;justify-content:space-between;padding:30px 26px 24px;box-shadow:10px 0 22px -8px rgba(0,0,0,.4)}
+.spine::before,.tab::before{content:"";position:absolute;inset:0;background:var(--grain);opacity:.55;mix-blend-mode:multiply;pointer-events:none;z-index:3}
+.spine h1{margin:0;font-size:clamp(38px,3.4vw,50px);line-height:.92;letter-spacing:-.02em;text-transform:uppercase;font-weight:700}
+.spine .meta{display:flex;flex-direction:column;gap:6px;font:500 11.5px/1.5 "IBM Plex Mono",monospace;letter-spacing:.06em}
+.spine .meta span:last-child{opacity:.75}
+.tab{position:relative;flex:1 1 0;background:var(--bg);color:var(--fg);z-index:calc(40 - var(--i));text-decoration:none;box-shadow:9px 0 18px -7px rgba(0,0,0,.42);transition:flex .7s var(--ease);animation:slide 1s var(--ease) both;animation-delay:calc(var(--i) * 60ms)}
+@keyframes slide{from{transform:translateX(-70px);opacity:0}}
+.pic{position:absolute;inset:0;overflow:hidden;z-index:1}
+.pic img{width:100%;height:100%;object-fit:cover;display:block;opacity:.22;filter:grayscale(1) contrast(1.1);mix-blend-mode:luminosity;transform:scale(1.12);transition:opacity .7s var(--ease),transform 1.2s var(--ease),filter .7s}
+.pic::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0,transparent 38%);opacity:.9}
+.ear{position:absolute;z-index:4;right:-24px;top:var(--t);width:25px;height:132px;background:var(--bg);border-radius:0 10px 10px 0;writing-mode:vertical-rl;display:flex;align-items:center;justify-content:center;font:600 10px "IBM Plex Mono",monospace;letter-spacing:.14em;box-shadow:7px 3px 10px -5px rgba(0,0,0,.35)}
+.ear::before{content:"";position:absolute;inset:0;background:var(--grain);opacity:.5;mix-blend-mode:multiply;border-radius:inherit}
+.lab{position:absolute;z-index:4;left:34px;top:24px;writing-mode:vertical-rl;display:flex;gap:6px;white-space:nowrap}
+.lab b{font:700 clamp(15px,1.5vw,21px)/1 "Space Grotesk",sans-serif;letter-spacing:.04em}
+.lab small{font:400 11px/1 "IBM Plex Mono",monospace;letter-spacing:.06em;opacity:.8}
+.no{position:absolute;z-index:4;left:11px;bottom:16px;font-size:clamp(20px,2vw,30px);font-weight:700;line-height:1}
+@media (hover:hover) and (min-width:821px){
+  .stack:hover .tab{flex-grow:.75}
+  .stack .tab:hover,.stack .tab:focus-visible{flex-grow:6}
+  .tab:hover .pic img,.tab:focus-visible .pic img{opacity:1;filter:none;mix-blend-mode:normal;transform:scale(1)}
+  .tab:hover .pic::after,.tab:focus-visible .pic::after{opacity:.75}
+}
+
+/* ---------- intro under the stack ---------- */
+.intro-strip{padding:clamp(40px,6vw,88px) 0}
+.intro-strip .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:center}
+.intro-strip .art{margin:0;background:var(--sheet);padding:clamp(12px,2vw,24px);position:relative}
+.intro-strip .art::after{content:"";position:absolute;inset:0;background:var(--grain);opacity:.4;mix-blend-mode:multiply;pointer-events:none}
+.intro-strip .art img{width:100%;display:block;mix-blend-mode:multiply}
+.intro-strip h2{font-size:clamp(28px,3.4vw,44px);line-height:1.08;letter-spacing:-.025em;margin:0 0 20px;text-wrap:balance;font-weight:500}
+.intro-strip p{margin:0 0 10px;max-width:56ch;color:var(--mute)}
+.intro-strip .contact{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:20px;font:500 13px "IBM Plex Mono",monospace}
+.intro-strip .contact a{text-decoration:none;border-bottom:1.5px solid var(--acc)}
+
+/* ---------- year dividers & projects ---------- */
+.year{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:clamp(56px,8vw,120px) 0 18px;border-bottom:1px solid var(--line)}
+.year span{font:500 12px "IBM Plex Mono",monospace;letter-spacing:.14em;color:var(--mute)}
+.year b{font:700 clamp(80px,15vw,210px)/.78 "Space Grotesk",sans-serif;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.4px var(--yc,var(--ink))}
+.year[data-y="2024"]{--yc:var(--sage)}.year[data-y="2025"]{--yc:var(--clay)}.year[data-y="2026"]{--yc:var(--slate)}
+.year span::before{content:"";display:inline-block;width:10px;height:10px;margin-right:8px;background:var(--yc);vertical-align:-1px}
+.proj{position:relative;margin-top:clamp(48px,6vw,88px);border-top:7px solid var(--bg);padding-bottom:clamp(16px,2vw,32px)}
+.filetab{position:absolute;left:0;bottom:100%;display:flex;gap:28px;align-items:center;background:var(--bg);color:var(--fg);padding:9px 22px 7px 14px;border-radius:0 13px 0 0;font:600 11px "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;overflow:hidden}
+.filetab::before{content:"";position:absolute;inset:0;background:var(--grain);opacity:.5;mix-blend-mode:multiply}
+.ph{display:flex;gap:clamp(16px,3vw,40px);align-items:flex-end;margin:28px 0 26px}
+.pn{font-size:clamp(68px,10vw,140px);line-height:.8;font-weight:700;color:var(--acc);letter-spacing:-.05em}
+.ph h2{margin:0;font-size:clamp(30px,4.2vw,50px);line-height:1.02;letter-spacing:-.03em;text-wrap:balance}
+.zh{font-family:"Noto Sans TC",sans-serif;font-weight:500;font-size:.45em;letter-spacing:0;white-space:nowrap}
+.sub{margin:8px 0 0;color:var(--mute)}
+.intro{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,4vw,56px);margin-bottom:34px}
+.lead{margin:0;font-size:clamp(17px,1.5vw,19px);line-height:1.6;max-width:64ch}
+dl{margin:0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:6px 12px;font-size:14px;border-top:1.5px solid var(--ink);padding-top:12px;align-content:start}
+dt{color:var(--mute);font:400 12px/1.7 "IBM Plex Mono",monospace}dd{margin:0}
+.g{display:grid;gap:14px;margin:0 0 14px}
+.g1{grid-template-columns:minmax(0,1fr)}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+figure{margin:0;display:flex;flex-direction:column;gap:6px}
+figure a{position:relative;background:var(--sheet);flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden}
+figure a::after{content:"";position:absolute;inset:0;background:var(--grain);opacity:.28;mix-blend-mode:multiply;pointer-events:none}
+figure img{width:100%;height:auto;display:block;mix-blend-mode:multiply;transition:transform .9s var(--ease)}
+figure a:hover img{transform:scale(1.025)}
+.g2 figure a,.g3 figure a,.g4 figure a{aspect-ratio:4/3}
+.g2 figure img,.g3 figure img,.g4 figure img{height:100%;object-fit:contain}
+.g1 figure a{max-height:80vh}.g1 figure img{max-height:80vh;object-fit:contain}
+figure.dk a{background:var(--graphite)}figure.dk a::after{opacity:.12}figure.dk img{mix-blend-mode:normal}
+.g2 figure.dk img,.g3 figure.dk img,.g4 figure.dk img{object-fit:cover}
+figcaption{font-size:12.5px;color:var(--mute);line-height:1.4}
+.tx{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(16px,3vw,40px);margin:34px 0 28px;border-top:1px solid var(--line);padding-top:16px}
+.tx h3{margin:0;font-size:19px;line-height:1.2}
+.tx p{margin:0;max-width:66ch}
+.video{margin:22px 0 14px}
+.video iframe{display:none;width:100%;aspect-ratio:16/9;border:0;background:#000}
+.video.on iframe{display:block;margin-bottom:10px}
+.yt{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:10px 18px;border:1.5px solid var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+.yt span{color:var(--acc)}.yt:hover{border-color:var(--acc)}
+.top{display:inline-block;margin-top:22px;font:500 12px "IBM Plex Mono",monospace;color:var(--mute);text-decoration:none;padding:10px 0;letter-spacing:.06em}
+.top:hover{color:var(--acc)}
+
+/* reveal on scroll (only when JS runs) */
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+.js .g .rv:nth-child(2){transition-delay:.08s}.js .g .rv:nth-child(3){transition-delay:.16s}.js .g .rv:nth-child(4){transition-delay:.24s}
+
+.about{border-top:1.5px solid var(--ink);margin-top:clamp(56px,7vw,110px);padding:clamp(40px,6vw,88px) 0}
+.sec-h{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:0 0 28px}
+.sec-h h2{margin:0;font-size:clamp(32px,4vw,44px);letter-spacing:-.03em;line-height:1}
+.sec-h span{font:500 12px "IBM Plex Mono",monospace;color:var(--mute)}
+.about .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.about h3{font:600 11px "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:0 0 12px}
+.about ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:15px}
+.about li span{color:var(--mute);display:block;font-size:13px}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;font:500 12px "IBM Plex Mono",monospace;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* ---------- narrow screens: the drawer turns into a stack of horizontal dividers ---------- */
+@media (max-width:820px){
+  .stack{flex-direction:column;height:auto;padding:0 0 10px}
+  .spine{flex:none;flex-direction:column;gap:22px;padding:28px 20px 30px;box-shadow:0 10px 20px -10px rgba(0,0,0,.4)}
+  .spine h1{writing-mode:horizontal-tb;font-size:clamp(46px,14vw,72px)}
+  .spine .meta{writing-mode:horizontal-tb;flex-direction:column;gap:2px}
+  .tab{flex:none;height:84px;margin-top:-6px;z-index:calc(10 + var(--i));box-shadow:0 -8px 16px -10px rgba(0,0,0,.45);animation-name:rise}
+  @keyframes rise{from{transform:translateY(30px);opacity:0}}
+  .pic{left:auto;width:46%}
+  .pic img{opacity:.75;filter:none;mix-blend-mode:normal;transform:none}
+  .ear{display:none}
+  .lab{writing-mode:horizontal-tb;flex-direction:column;top:50%;transform:translateY(-50%);left:62px;gap:4px}
+  .no{bottom:auto;top:50%;transform:translateY(-50%);left:16px;font-size:22px}
+  .intro-strip .wrap,.intro,.tx,.mapgrid{grid-template-columns:minmax(0,1fr)}
+  .lmap{aspect-ratio:4/5}
+  .lbw{display:none}
+  .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .about .cols{grid-template-columns:minmax(0,1fr)}
+  .menu{right:auto;left:50%;translate:-50% 0;min-width:min(300px,86vw)}
+}
+@media (max-width:600px){
+  .g2,.g3{grid-template-columns:minmax(0,1fr)}
+  .g2 figure a,.g3 figure a{aspect-ratio:auto}.g2 figure img,.g3 figure img{height:auto}
+  .ph{flex-direction:column;align-items:flex-start;gap:10px}
+  .filetab{gap:14px;font-size:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .tab{animation:none;transition:none}
+  .pic img,figure img{transition:none}
+  .js .rv{opacity:1;transform:none;transition:none}
+  .progress{display:none}
+}
+</style>
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+<nav class="top" aria-label="Main"><div class="wrap">
+  <a class="brand notranslate" href="#top">張詠晴 / 作品檔案</a>
+  <div class="links"><span class="lbw mono">作品</span><div class="dd"><button type="button" aria-expanded="false" aria-controls="m-year">年份<i aria-hidden="true">▾</i></button><div class="menu" id="m-year"><p class="mh">2024</p><a href="#fudingjin"><span>01</span>府城七丘－覆鼎金<small>大一上 2024</small></a><a href="#finding-my-place"><span>02</span>定位<small>大一上 2024</small></a><a href="#the-cube"><span>03</span>方塊<small>大一上 2024</small></a><p class="mh">2025</p><a href="#teahouse"><span>04</span>天空下的茶屋<small>大一下 2025</small></a><a href="#living-cells"><span>05</span>活的單元<small>2025 夏 · 威尼斯</small></a><a href="#sanctuary"><span>06</span>遁形所<small>大二上 2025</small></a><a href="#punch-and-clip"><span>07</span>打洞器／推夾器<small>大二上 2025</small></a><p class="mh">2026</p><a href="#thermal-tectonics"><span>08</span>熱能構造<small>2026 冬</small></a><a href="#body-as-key"><span>09</span>知鎖倚<small>大二下 2026</small></a><a href="#run-in-the-classroom"><span>10</span>請在教室奔跑<small>大二下 2026</small></a><a href="#anping"><span>11</span>安平：一磚一瓦<small>2026 夏</small></a></div></div><div class="dd"><button type="button" aria-expanded="false" aria-controls="m-type">類型<i aria-hidden="true">▾</i></button><div class="menu" id="m-type"><p class="mh">課堂設計</p><a href="#fudingjin"><span>01</span>府城七丘－覆鼎金<small>大一上 2024</small></a><a href="#finding-my-place"><span>02</span>定位<small>大一上 2024</small></a><a href="#the-cube"><span>03</span>方塊<small>大一上 2024</small></a><a href="#teahouse"><span>04</span>天空下的茶屋<small>大一下 2025</small></a><a href="#sanctuary"><span>06</span>遁形所<small>大二上 2025</small></a><a href="#punch-and-clip"><span>07</span>打洞器／推夾器<small>大二上 2025</small></a><a href="#body-as-key"><span>09</span>知鎖倚<small>大二下 2026</small></a><a href="#run-in-the-classroom"><span>10</span>請在教室奔跑<small>大二下 2026</small></a><p class="mh">工作營</p><a href="#living-cells"><span>05</span>活的單元<small>2025 夏 · 威尼斯</small></a><a href="#thermal-tectonics"><span>08</span>熱能構造<small>2026 冬</small></a><a href="#anping"><span>11</span>安平：一磚一瓦<small>2026 夏</small></a></div></div><div class="dd"><button type="button" aria-expanded="false" aria-controls="m-scale">尺度<i aria-hidden="true">▾</i></button><div class="menu" id="m-scale"><p class="mh">物件與裝置</p><a href="#fudingjin"><span>01</span>府城七丘－覆鼎金<small>大一上 2024</small></a><a href="#finding-my-place"><span>02</span>定位<small>大一上 2024</small></a><a href="#the-cube"><span>03</span>方塊<small>大一上 2024</small></a><a href="#punch-and-clip"><span>07</span>打洞器／推夾器<small>大二上 2025</small></a><a href="#body-as-key"><span>09</span>知鎖倚<small>大二下 2026</small></a><p class="mh">建築</p><a href="#teahouse"><span>04</span>天空下的茶屋<small>大一下 2025</small></a><a href="#sanctuary"><span>06</span>遁形所<small>大二上 2025</small></a><a href="#run-in-the-classroom"><span>10</span>請在教室奔跑<small>大二下 2026</small></a><p class="mh">研究與城市</p><a href="#living-cells"><span>05</span>活的單元<small>2025 夏 · 威尼斯</small></a><a href="#thermal-tectonics"><span>08</span>熱能構造<small>2026 冬</small></a><a href="#anping"><span>11</span>安平：一磚一瓦<small>2026 夏</small></a></div></div><a class="big" href="#map">地圖</a><div class="dd ddl"><button type="button" aria-expanded="false" aria-controls="m-lang" aria-label="切換語言"><span aria-hidden="true">文A</span> <em class="cur">中</em><i aria-hidden="true">▾</i></button><div class="menu" id="m-lang"><p class="mh">選擇語言 · 其他語言為 Google 機器翻譯</p><a class="lang notranslate" data-lang="en" href="#" lang="en"><span>EN</span>English<small>英文原版</small></a><a class="lang notranslate" data-lang="zh-TW" href="#" lang="zh-TW"><span>ZH</span>中文（繁體）<small>正式中文版</small></a><a class="lang notranslate" data-lang="ja" href="#" lang="ja"><span>JA</span>日本語<small>機器翻譯</small></a><a class="lang notranslate" data-lang="nl" href="#" lang="nl"><span>NL</span>Nederlands<small>機器翻譯</small></a><a class="lang notranslate" data-lang="de" href="#" lang="de"><span>DE</span>Deutsch<small>機器翻譯</small></a><a class="lang notranslate" data-lang="fr" href="#" lang="fr"><span>FR</span>Français<small>機器翻譯</small></a><a class="lang notranslate" data-lang="es" href="#" lang="es"><span>ES</span>Español<small>機器翻譯</small></a><a class="lang notranslate" data-lang="it" href="#" lang="it"><span>IT</span>Italiano<small>機器翻譯</small></a><a class="lang notranslate" data-lang="pt" href="#" lang="pt"><span>PT</span>Português<small>機器翻譯</small></a><a class="lang notranslate" data-lang="da" href="#" lang="da"><span>DA</span>Dansk<small>機器翻譯</small></a><a class="lang notranslate" data-lang="sv" href="#" lang="sv"><span>SV</span>Svenska<small>機器翻譯</small></a></div></div><a class="big" href="#about">關於我</a></div>
+</div></nav>
+
+<header id="top">
+  <div class="stack">
+    <div class="spine">
+      <h1 class="notranslate">張詠晴</h1>
+      <div class="meta"><span>YUNG-CHING CHANG<br>建築作品集 2024—2026</span><span>國立成功大學建築學系<br>大三</span><span>FILE_01//</span></div>
+    </div>
+<a class="tab" href="#fudingjin" style="--bg:#c3c4b0;--fg:#1e1d1a;--i:1;--t:40px">
+  <span class="pic"><img src="../img/c9f27b60a0e.jpg" alt="" loading="lazy"></span>
+  <span class="ear">CODE_01 //</span>
+  <span class="lab"><b>覆鼎金</b><small>大一上 2024</small></span>
+  <span class="no">01</span>
+</a>
+<a class="tab" href="#finding-my-place" style="--bg:#8a8d78;--fg:#1e1d1a;--i:2;--t:104px">
+  <span class="pic"><img src="../img/cc05801047e.jpg" alt="" loading="lazy"></span>
+  <span class="ear">CODE_02 //</span>
+  <span class="lab"><b>定位</b><small>大一上 2024</small></span>
+  <span class="no">02</span>
+</a>
+<a class="tab" href="#the-cube" style="--bg:#5d6250;--fg:#f2efe8;--i:3;--t:168px">
+  <span class="pic"><img src="../img/c6bfded18d3.jpg" alt="" loading="lazy"></span>
+  <span class="ear">CODE_03 //</span>
+  <span class="lab"><b>方塊</b><small>大一上 2024</small></span>
+  <span class="no">03</span>
+</a>
+<a class="tab" href="#teahouse" style="--bg:#d8cfbd;--fg:#1e1d1a;--i:4;--t:232px">
+  <span class="pic"><img src="../img/cdc297df763.jpg" alt="" loading="lazy"></span>
+  <span class="ear">CODE_04 //</span>
+  <span class="lab"><b>天空下的茶屋</b><small>大一下 2025</small></span>
+  <span class="no">04</span>
+</a>
+<a class="tab" href="#living-cells" style="--bg:#b0957a;--fg:#1e1d1a;--i:5;--t:296px">
+  <span class="pic"><img src="../img/cac2fa1af0a.jpg" alt="" loading="lazy"></span>
+  <span class="ear">CODE_05 //</span>
+  <span class="lab"><b>活的單元</b><small>2025 夏 · 威尼斯</small></span>
+  <span class="no">05</span>
+</a>
+<a class="tab" href="#sanctuary" style="--bg:#7a6450;--fg:#f2efe8;--i:6;--t:40px">
+  <span class="pic"><img src="../img/c2b96ebba0a.jpg" alt="" loading="lazy"></span>
+  <span class="ear">CODE_06 //</span>
+  <span class="lab"><b>遁形所</b><small>大二上 2025</small></span>
+  <span class="no">06</span>
+</a>
+<a class="tab" href="#punch-and-clip" style="--bg:#3a342d;--fg:#f2efe8;--i:7;--t:104px">
+  <span class="pic"><img src="../img/cd834aa8ca3.jpg" alt="" loading="lazy"></span>
+  <span class="ear">CODE_07 //</span>
+  <span class="lab"><b>打洞器／推夾器</b><small>大二上 2025</small></span>
+  <span class="no">07</span>
+</a>
+<a class="tab" href="#thermal-tectonics" style="--bg:#c9cdcd;--fg:#1e1d1a;--i:8;--t:168px">
+  <span class="pic"><img src="../img/c15a27a5c0f.jpg" alt="" loading="lazy"></span>
+  <span class="ear">CODE_08 //</span>
+  <span class="lab"><b>熱能構造</b><small>2026 冬</small></span>
+  <span class="no">08</span>
+</a>
+<a class="tab" href="#body-as-key" style="--bg:#949da4;--fg:#1e1d1a;--i:9;--t:232px">
+  <span class="pic"><img src="../img/c0854740571.jpg" alt="" loading="lazy"></span>
+  <span class="ear">CODE_09 //</span>
+  <span class="lab"><b>知鎖倚</b><small>大二下 2026</small></span>
+  <span class="no">09</span>
+</a>
+<a class="tab" href="#run-in-the-classroom" style="--bg:#5f6a73;--fg:#f2efe8;--i:10;--t:296px">
+  <span class="pic"><img src="../img/c4ce74d6d35.jpg" alt="" loading="lazy"></span>
+  <span class="ear">CODE_10 //</span>
+  <span class="lab"><b>請在教室奔跑</b><small>大二下 2026</small></span>
+  <span class="no">10</span>
+</a>
+<a class="tab" href="#anping" style="--bg:#2d3338;--fg:#f2efe8;--i:11;--t:40px">
+  <span class="pic"><img src="../img/c241a525611.jpg" alt="" loading="lazy"></span>
+  <span class="ear">CODE_11 //</span>
+  <span class="lab"><b>安平</b><small>2026 夏</small></span>
+  <span class="no">11</span>
+</a>
+  </div>
+</header>
+
+<main>
+<section class="intro-strip"><div class="wrap">
+  <figure class="art"><img src="../img/h7e451ee8a9.jpg" alt="遁形所的鉛筆剖立面，建築隱身在樹林之間"></figure>
+  <div>
+    <h2>我用手繪、模型、影像與氣候模擬，探索身體、門檻與日常物件，如何塑造我們共享空間的方式。</h2>
+    <p>這裡收錄我在成大建築前三年的十一件作品，依照完成的時間排列：從台南一座山丘的手繪觀察，到威尼斯與安平的國際工作營。</p>
+    <div class="contact"><span>arielislucky@gmail.com</span><a href="#works">打開檔案 ↓</a></div>
+  </div>
+</div></section>
+
+<section class="sites" id="map"><div class="wrap">
+  <div class="sec-h"><h2>基地地圖</h2><span>作品發生的地方 · 點數字打開作品</span></div>
+  <div class="mapgrid map-fallback">
+    <div class="tainan rv"><div class="maphead mono"><span>台灣 · 台南</span><span>示意圖 · 非實際比例</span></div><div class="mapbox"><svg viewBox="0 0 800 420" aria-hidden="true" class="mapart">
+<path d="M58 0 C46 70 40 120 44 170 C48 230 36 300 30 420" class="coast"/>
+<text x="10" y="300" class="lbl" transform="rotate(-90 14 300)">台灣海峽</text>
+<path d="M44 238 C120 236 170 232 230 250 C300 270 360 262 430 262 C460 262 476 268 486 262" class="canal"/>
+<text x="250" y="284" class="lbl">運河</text>
+<path d="M667 0 L667 420" class="rail"/><text x="676" y="380" class="lbl">鐵路</text>
+<circle cx="667" cy="241" r="4" class="stn"/><text x="676" y="246" class="lbl">台南車站</text>
+<path d="M455 150 C520 120 640 140 655 205 C668 270 640 360 560 375 C480 390 440 320 436 260 C432 205 440 165 455 150 Z" class="old"/>
+<text x="470" y="360" class="lbl">府城舊城</text>
+<text x="70" y="196" class="lbl">安平</text>
+</svg><a class="pin" href="#fudingjin" style="--x:77.33%;--y:64.47%" aria-label="覆鼎金——台南醫院一帶: 府城七丘－覆鼎金 / 定位"><b>01 · 02</b><span class="tip"><em>覆鼎金——台南醫院一帶</em>府城七丘－覆鼎金 / 定位</span></a><a class="pin" href="#sanctuary" style="--x:73.33%;--y:19.74%" aria-label="北區永祥里: 遁形所"><b>06</b><span class="tip"><em>北區永祥里</em>遁形所</span></a><a class="pin" href="#teahouse" style="--x:60.67%;--y:58.68%" aria-label="信義街——基地與展覽: 天空下的茶屋"><b>04</b><span class="tip"><em>信義街——基地與展覽</em>天空下的茶屋</span></a><a class="pin" href="#body-as-key" style="--x:72.27%;--y:77.63%" aria-label="台南孔廟: 知鎖倚 / 請在教室奔跑"><b>09 · 10</b><span class="tip"><em>台南孔廟</em>知鎖倚 / 請在教室奔跑</span></a><a class="pin" href="#anping" style="--x:14.67%;--y:50.00%" aria-label="安平老聚落: 安平：一磚一瓦"><b>11</b><span class="tip"><em>安平老聚落</em>安平：一磚一瓦</span></a><a class="pin far" href="#thermal-tectonics" style="--x:93%;--y:9%" aria-label="Shanhua, about 17 km north-east: Thermal Tectonics"><b>08</b><span class="tip"><em>善化 · 東北方 17 公里</em>熱能構造——善化車站周邊</span></a><span class="farlbl mono">善化 ↗ 17 公里</span></div></div>
+    <div class="side">
+      <div class="europe rv"><div class="maphead mono"><span>歐洲</span><span>工作營與案例研究</span></div>
+        <div class="eubox"><svg viewBox="0 0 300 260" aria-hidden="true" class="mapart"><path d="M170 52 L148 214" class="rail"/></svg>
+          <a class="pin" href="#teahouse" style="--x:57%;--y:20%" aria-label="Berlin: Jewish Museum case study, A Teahouse beneath the Sky"><b>04</b><span class="tip"><em>柏林</em>猶太博物館——天空下的茶屋的案例研究</span></a>
+          <a class="pin" href="#living-cells" style="--x:49%;--y:82%" aria-label="Venice: Living Cells"><b>05</b><span class="tip"><em>威尼斯</em>活的單元——第六島 S. Giovanni Nuovo</span></a>
+          <span class="city mono" style="--x:57%;--y:20%">柏林</span><span class="city mono" style="--x:49%;--y:82%">威尼斯</span>
+        </div></div>
+      <div class="nosite rv"><p class="mono">沒有固定基地</p>
+        <a href="#the-cube"><span>03</span>方塊——材料研究</a>
+        <a href="#punch-and-clip"><span>07</span>打洞器／推夾器——物件轉譯</a></div>
+    </div>
+  </div>
+
+  <div class="mapgrid map-live" hidden>
+    <div class="rv"><div class="maphead mono"><span id="lmap-title">台灣 · 台南</span><span>拖曳 · 縮放 · 點數字</span></div><div id="lmap" class="lmap" role="region" aria-label="Map of project sites"></div></div>
+    <div class="side">
+      <div class="views rv"><p class="mono">跳到</p>
+        <button type="button" data-view="tainan">台南 <small>7 件作品</small></button>
+        <button type="button" data-view="shanhua">善化 <small>08 熱能構造</small></button>
+        <button type="button" data-view="venice">威尼斯 <small>05 活的單元</small></button>
+        <button type="button" data-view="berlin">柏林 <small>04 案例研究</small></button></div>
+      <div class="nosite rv"><p class="mono">沒有固定基地</p>
+        <a href="#the-cube"><span>03</span>方塊——材料研究</a>
+        <a href="#punch-and-clip"><span>07</span>打洞器／推夾器——物件轉譯</a></div>
+    </div>
+  </div>
+  <script type="application/json" id="sites-data">[{"lat": 22.9955, "lon": 120.208, "place": "覆鼎金——台南醫院一帶", "nums": "01 · 02", "title": "府城七丘－覆鼎金 / 定位", "href": "#fudingjin", "city": 1}, {"lat": 23.0125, "lon": 120.205, "place": "北區永祥里", "nums": "06", "title": "遁形所", "href": "#sanctuary", "city": 1}, {"lat": 22.9977, "lon": 120.1955, "place": "信義街——基地與展覽", "nums": "04", "title": "天空下的茶屋", "href": "#teahouse", "city": 1}, {"lat": 22.9905, "lon": 120.2042, "place": "台南孔廟", "nums": "09 · 10", "title": "知鎖倚 / 請在教室奔跑", "href": "#body-as-key", "city": 1}, {"lat": 23.001, "lon": 120.161, "place": "安平老聚落", "nums": "11", "title": "安平：一磚一瓦", "href": "#anping", "city": 1}, {"lat": 23.1334, "lon": 120.3067, "place": "善化——善化車站周邊", "nums": "08", "title": "熱能構造", "href": "#thermal-tectonics"}, {"lat": 45.4357, "lon": 12.3428, "place": "威尼斯——S. Giovanni Nuovo", "nums": "05", "title": "活的單元", "href": "#living-cells"}, {"lat": 52.5021, "lon": 13.3953, "place": "柏林——猶太博物館（案例研究）", "nums": "04", "title": "天空下的茶屋", "href": "#teahouse"}]</script>
+</div></section>
+
+<div class="wrap" id="works">
+<div class="year rv" aria-hidden="true" data-y="2024"><span>FILE_2024</span><b>2024</b></div>
+<section class="proj" id="fudingjin" style="--bg:#c3c4b0;--fg:#1e1d1a">
+  <div class="filetab"><span>CODE_01 //</span><span>大一上 2024</span></div>
+  <header class="ph rv"><div class="pn">01</div><div class="pt"><h2>府城七丘－覆鼎金 <span class="zh">Historical Imagination of Fudingjin</span></h2><p class="sub">觀察手繪、拼貼與三角錐模型</p></div></header>
+  <div class="intro rv"><p class="lead">走在覆鼎金，我把眼前看到、聞到、摸到的一切化為線條。拼貼描繪這座山丘的興衰：左半邊從原始山丘走向繁盛，再逐漸衰敗；底部是我在一間歇業餐廳外看到的塗鴉，被轉化為纏著封鎖線的木乃伊——象徵死亡，也暗示重生。右半邊一棵貫穿畫面的樹，樹幹底部被砍斷，三角錐上的裂痕來自候車亭地面的磨損。靠近看，每一個小點都是一個人，觀看的你也成為見證這座山丘歷史的其中一點。</p><dl><dt>課程</dt><dd>大一上 2024</dd><dt>指導老師</dt><dd>許家茵</dd><dt>基地</dt><dd>覆鼎金，府城七丘之一</dd><dt>類型</dt><dd>個人｜手繪、拼貼、模型</dd></dl></div>
+  <div class="g g2"><figure class="rv"><a href="../img/iaf04c82b8b.jpg" target="_blank" rel="noopener"><img src="../img/iaf04c82b8b.jpg" alt="拼貼——覆鼎金的興衰" loading="lazy"></a><figcaption>拼貼——覆鼎金的興衰</figcaption></figure><figure class="rv"><a href="../img/i9078bac756.jpg" target="_blank" rel="noopener"><img src="../img/i9078bac756.jpg" alt="模型——被剖開的三角錐" loading="lazy"></a><figcaption>模型——被剖開的三角錐</figcaption></figure></div><div class="tx rv"><h3>觀察手繪</h3><p>在設計之前，我先畫下這座山丘：店面、樹、招牌，以及使用它們的人。每一條線與每一層陰影，都記錄著我對這個地方的觀察。</p></div><div class="g g4"><figure class="rv"><a href="../img/i4f73732f63.jpg" target="_blank" rel="noopener"><img src="../img/i4f73732f63.jpg" alt="街道立面" loading="lazy"></a><figcaption>街道立面</figcaption></figure><figure class="rv"><a href="../img/i2aa9710174.jpg" target="_blank" rel="noopener"><img src="../img/i2aa9710174.jpg" alt="街道透視" loading="lazy"></a><figcaption>街道透視</figcaption></figure><figure class="rv"><a href="../img/icc22017d01.jpg" target="_blank" rel="noopener"><img src="../img/icc22017d01.jpg" alt="市場一景" loading="lazy"></a><figcaption>市場一景</figcaption></figure><figure class="rv"><a href="../img/i9d330516fc.jpg" target="_blank" rel="noopener"><img src="../img/i9d330516fc.jpg" alt="樹與牆" loading="lazy"></a><figcaption>樹與牆</figcaption></figure></div><div class="tx rv"><h3>三角錐</h3><p>模型以三角錐為主要材料——它象徵「停止」，也象徵「重新建造」。三角錐的剖面是時間與空間的切片，讓歷史的碎片在一瞬間凝結共存。倒過來看，枝幹成了根：繁盛與荒蕪並非絕對，變化的方向也可能通往源頭。</p></div><div class="g g3"><figure class="rv dk"><a href="../img/i393ff5b213.jpg" target="_blank" rel="noopener"><img src="../img/i393ff5b213.jpg" alt="三角錐內部" loading="lazy"></a><figcaption>三角錐內部</figcaption></figure><figure class="rv"><a href="../img/i6c6811d2b9.jpg" target="_blank" rel="noopener"><img src="../img/i6c6811d2b9.jpg" alt="俯視" loading="lazy"></a><figcaption>俯視</figcaption></figure><figure class="rv dk"><a href="../img/i1e4c0076d5.jpg" target="_blank" rel="noopener"><img src="../img/i1e4c0076d5.jpg" alt="置於樹林間" loading="lazy"></a><figcaption>置於樹林間</figcaption></figure></div>
+  <a class="top" href="#top">回到檔案 ↑</a>
+</section>
+<section class="proj" id="finding-my-place" style="--bg:#8a8d78;--fg:#1e1d1a">
+  <div class="filetab"><span>CODE_02 //</span><span>大一上 2024</span></div>
+  <header class="ph rv"><div class="pn">02</div><div class="pt"><h2>定位 <span class="zh">Finding My Place</span></h2><p class="sub">一件關於迷路的穿戴式木構</p></div></header>
+  <div class="intro rv"><p class="lead">每次重新探訪覆鼎金都令人悸動，卻總是不小心遺失方向。從自己的視角出發，越努力行走越容易迷失；但從上方俯視，同一條路徑會成為一顆清楚明亮的星星。這件穿戴式結構把覆鼎金的巷弄光景劃分成千百條細線，隨著腳步與拂過的風旋轉，把未知之地的不確定性化為暈眩的感知——讓穿戴的人試著找到自己的定位。</p><dl><dt>課程</dt><dd>大一上 2024</dd><dt>指導老師</dt><dd>許家茵</dd><dt>基地</dt><dd>台南覆鼎金</dd><dt>類型</dt><dd>個人｜木條與棉線</dd><dt>展出</dt><dd>台南市生活美學館</dd></dl></div>
+  <div class="g g2"><figure class="rv dk"><a href="../img/if468ff7281.jpg" target="_blank" rel="noopener"><img src="../img/if468ff7281.jpg" alt="戴在頭上——透過線看見的街道" loading="lazy"></a><figcaption>戴在頭上——透過線看見的街道</figcaption></figure><figure class="rv dk"><a href="../img/idbd92831d9.jpg" target="_blank" rel="noopener"><img src="../img/idbd92831d9.jpg" alt="舉向天空" loading="lazy"></a><figcaption>舉向天空</figcaption></figure></div><div class="g g3"><figure class="rv dk"><a href="../img/i01d761137a.jpg" target="_blank" rel="noopener"><img src="../img/i01d761137a.jpg" alt="從上方看，線構成一顆星" loading="lazy"></a><figcaption>從上方看，線構成一顆星</figcaption></figure><figure class="rv dk"><a href="../img/iaac992495a.jpg" target="_blank" rel="noopener"><img src="../img/iaac992495a.jpg" alt="線的圖樣" loading="lazy"></a><figcaption>線的圖樣</figcaption></figure><figure class="rv"><a href="../img/i1ce1e10dd7.jpg" target="_blank" rel="noopener"><img src="../img/i1ce1e10dd7.jpg" alt="施工圖" loading="lazy"></a><figcaption>施工圖</figcaption></figure></div><div class="tx rv"><h3>從草圖到展覽</h3><p>形體來自不斷的草圖與測試，我把自己在設計中的迷惘也一起放進作品裡。這件作品之後在台南市生活美學館展出。</p></div><div class="g g3"><figure class="rv"><a href="../img/i9adab69e43.jpg" target="_blank" rel="noopener"><img src="../img/i9adab69e43.jpg" alt="草圖與原型" loading="lazy"></a><figcaption>草圖與原型</figcaption></figure><figure class="rv dk"><a href="../img/ib6b245c013.jpg" target="_blank" rel="noopener"><img src="../img/ib6b245c013.jpg" alt="現地測試" loading="lazy"></a><figcaption>現地測試</figcaption></figure><figure class="rv dk"><a href="../img/i536d699c8d.jpg" target="_blank" rel="noopener"><img src="../img/i536d699c8d.jpg" alt="展覽中" loading="lazy"></a><figcaption>展覽中</figcaption></figure></div>
+  <a class="top" href="#top">回到檔案 ↑</a>
+</section>
+<section class="proj" id="the-cube" style="--bg:#5d6250;--fg:#f2efe8">
+  <div class="filetab"><span>CODE_03 //</span><span>大一上 2024</span></div>
+  <header class="ph rv"><div class="pn">03</div><div class="pt"><h2>方塊 <span class="zh">The Cube</span></h2><p class="sub">實體、面、邊——三種材料研究與一座酒精三溫暖</p></div></header>
+  <div class="intro rv"><p class="lead">三個方塊，三種製造空間的方式。實體方塊以伏特加酒瓶與啤酒罐的正負模灌製石膏，部分石膏水以酒取代，讓材料帶有氣味。面方塊與邊方塊使用水果防撞網：一個透過擠壓與變形，表現限制與壓力下的張力；另一個則被拉伸成有彈性、流動的曲線。最後三種材料結合成同一個空間——一座酒精三溫暖，讓材料（酒精）與場所（三溫暖）相遇。</p><dl><dt>課程</dt><dd>大一上 2024</dd><dt>指導老師</dt><dd>許家茵</dd><dt>類型</dt><dd>個人｜石膏、水果防撞網、木料</dd><dt>比例</dt><dd>1:50（酒精三溫暖）</dd></dl></div>
+  <div class="g g2"><figure class="rv"><a href="../img/i3d6310ebf8.jpg" target="_blank" rel="noopener"><img src="../img/i3d6310ebf8.jpg" alt="實體、面、邊三種方塊" loading="lazy"></a><figcaption>實體、面、邊三種方塊</figcaption></figure><figure class="rv"><a href="../img/i77d0ff6a98.jpg" target="_blank" rel="noopener"><img src="../img/i77d0ff6a98.jpg" alt="實體方塊——石膏模型圖" loading="lazy"></a><figcaption>實體方塊——石膏模型圖</figcaption></figure></div><div class="g g4"><figure class="rv"><a href="../img/ib77815751d.jpg" target="_blank" rel="noopener"><img src="../img/ib77815751d.jpg" alt="以酒瓶翻模的石膏" loading="lazy"></a><figcaption>以酒瓶翻模的石膏</figcaption></figure><figure class="rv"><a href="../img/i1b447ab307.jpg" target="_blank" rel="noopener"><img src="../img/i1b447ab307.jpg" alt="啤酒罐的負模" loading="lazy"></a><figcaption>啤酒罐的負模</figcaption></figure><figure class="rv dk"><a href="../img/i9201d2c0ac.jpg" target="_blank" rel="noopener"><img src="../img/i9201d2c0ac.jpg" alt="模具" loading="lazy"></a><figcaption>模具</figcaption></figure><figure class="rv dk"><a href="../img/ia244fc0625.jpg" target="_blank" rel="noopener"><img src="../img/ia244fc0625.jpg" alt="從石膏中望出去" loading="lazy"></a><figcaption>從石膏中望出去</figcaption></figure></div><div class="tx rv"><h3>方塊校園——酒精三溫暖</h3><p>三種材料在一個大型活動空間中交會。每一種都保有自己的意義——重量、壓力、拉伸——一起構成多層次的體驗場域。</p></div><div class="g g3"><figure class="rv"><a href="../img/ia1ecfd56d9.jpg" target="_blank" rel="noopener"><img src="../img/ia1ecfd56d9.jpg" alt="酒精三溫暖——圖面，1:50" loading="lazy"></a><figcaption>酒精三溫暖——圖面，1:50</figcaption></figure><figure class="rv dk"><a href="../img/i6448c08506.jpg" target="_blank" rel="noopener"><img src="../img/i6448c08506.jpg" alt="模型——樓梯與平台" loading="lazy"></a><figcaption>模型——樓梯與平台</figcaption></figure><figure class="rv dk"><a href="../img/ic4078fa91d.jpg" target="_blank" rel="noopener"><img src="../img/ic4078fa91d.jpg" alt="模型——三溫暖內部" loading="lazy"></a><figcaption>模型——三溫暖內部</figcaption></figure></div>
+  <a class="top" href="#top">回到檔案 ↑</a>
+</section>
+<div class="year rv" aria-hidden="true" data-y="2025"><span>FILE_2025</span><b>2025</b></div>
+<section class="proj" id="teahouse" style="--bg:#d8cfbd;--fg:#1e1d1a">
+  <div class="filetab"><span>CODE_04 //</span><span>大一下 2025</span></div>
+  <header class="ph rv"><div class="pn">04</div><div class="pt"><h2>天空下的茶屋 <span class="zh">A Teahouse beneath the Sky</span></h2><p class="sub">從記憶到重生，分成三個階段</p></div></header>
+  <div class="intro rv"><p class="lead">一整年的設計課，把同一個想法從分析帶到建築。第一階段拆解李伯斯金的柏林猶太博物館；第二階段把它與安藤忠雄的水御堂融合，成為一段從悲傷走向寧靜的通道；第三階段把這個想法落在台南信義街，成為一座下沉的茶屋，讓鄰里之間短暫的相遇變成停下來的片刻。</p><dl><dt>課程</dt><dd>大一下 2025</dd><dt>指導老師</dt><dd>Joy Lin</dd><dt>類型</dt><dd>個人（第二階段長卷：8 人一組）</dd></dl></div>
+  <div class="tx rv"><h3>第一階段——虛空、傷痕與光</h3><p>我研究這座博物館如何透過「缺席」傳達記憶：動線與六個無法進入的虛空交錯，大衛之星像傷口一樣劃過平面，窗戶則是讓創傷進入空間的疤痕。</p></div><div class="g g2"><figure class="rv"><a href="../img/i99eff61528.jpg" target="_blank" rel="noopener"><img src="../img/i99eff61528.jpg" alt="二樓平面，墨線" loading="lazy"></a><figcaption>二樓平面，墨線</figcaption></figure><figure class="rv"><a href="../img/i3fd7b87d75.jpg" target="_blank" rel="noopener"><img src="../img/i3fd7b87d75.jpg" alt="關鍵剖面，炭筆" loading="lazy"></a><figcaption>關鍵剖面，炭筆</figcaption></figure></div><div class="g g1"><figure class="rv"><a href="../img/id415754a9c.jpg" target="_blank" rel="noopener"><img src="../img/id415754a9c.jpg" alt="案例研究——柏林猶太博物館剖面，墨線" loading="lazy"></a><figcaption>案例研究——柏林猶太博物館剖面，墨線</figcaption></figure></div><div class="g g2"><figure class="rv dk"><a href="../img/i54be9ecce1.jpg" target="_blank" rel="noopener"><img src="../img/i54be9ecce1.jpg" alt="平衡裝置 1:75——傾斜時路徑改變並發出聲音" loading="lazy"></a><figcaption>平衡裝置 1:75——傾斜時路徑改變並發出聲音</figcaption></figure><figure class="rv dk"><a href="../img/ia65001a895.jpg" target="_blank" rel="noopener"><img src="../img/ia65001a895.jpg" alt="平衡裝置，俯視" loading="lazy"></a><figcaption>平衡裝置，俯視</figcaption></figure></div><div class="tx rv"><h3>第二階段——李伯斯金遇見安藤</h3><p>博物館受傷的立面延續進我的模型；第二個量體借用了水御堂的曲線與高牆。三條路徑在虛與實之間分岔——一條走到盡頭，另一條穿過光線下降，通往意想不到的開口。</p></div><div class="g g1"><figure class="rv"><a href="../img/i68aaadebd7.jpg" target="_blank" rel="noopener"><img src="../img/i68aaadebd7.jpg" alt="小組長卷（節錄），8 人" loading="lazy"></a><figcaption>小組長卷（節錄），8 人</figcaption></figure></div><div class="g g2"><figure class="rv dk"><a href="../img/if1640c1880.jpg" target="_blank" rel="noopener"><img src="../img/if1640c1880.jpg" alt="我的模型 1:50" loading="lazy"></a><figcaption>我的模型 1:50</figcaption></figure><figure class="rv dk"><a href="../img/i9e460721f1.jpg" target="_blank" rel="noopener"><img src="../img/i9e460721f1.jpg" alt="我的模型 1:50" loading="lazy"></a><figcaption>我的模型 1:50</figcaption></figure></div><div class="tx rv"><h3>第三階段——日常匆忙中的停頓</h3><p>鄰里之間最真誠的交流，往往發生在倒垃圾這樣短暫的片刻。茶屋沉到街道下方，讓匆匆的相遇可以慢下來，在開闊的天空下喝一杯茶。</p></div><div class="g g1"><figure class="rv dk"><a href="../img/ic028b17dd0.jpg" target="_blank" rel="noopener"><img src="../img/ic028b17dd0.jpg" alt="台南信義街" loading="lazy"></a><figcaption>台南信義街</figcaption></figure></div><div class="g g2"><figure class="rv"><a href="../img/i510d12b01f.jpg" target="_blank" rel="noopener"><img src="../img/i510d12b01f.jpg" alt="平面圖" loading="lazy"></a><figcaption>平面圖</figcaption></figure><figure class="rv"><a href="../img/i7cceb5d2ea.jpg" target="_blank" rel="noopener"><img src="../img/i7cceb5d2ea.jpg" alt="剖面——下沉的茶室" loading="lazy"></a><figcaption>剖面——下沉的茶室</figcaption></figure></div><div class="g g3"><figure class="rv dk"><a href="../img/ieca144c909.jpg" target="_blank" rel="noopener"><img src="../img/ieca144c909.jpg" alt="最終模型 1:50" loading="lazy"></a><figcaption>最終模型 1:50</figcaption></figure><figure class="rv dk"><a href="../img/i0a7b8f40db.jpg" target="_blank" rel="noopener"><img src="../img/i0a7b8f40db.jpg" alt="室內" loading="lazy"></a><figcaption>室內</figcaption></figure><figure class="rv dk"><a href="../img/i3c371b4aa4.jpg" target="_blank" rel="noopener"><img src="../img/i3c371b4aa4.jpg" alt="格柵開口" loading="lazy"></a><figcaption>格柵開口</figcaption></figure></div><div class="tx rv"><h3>在信義街展出</h3><p>這件作品在成大建築一年級設計展（2025 年 6–7 月）展出，地點在信義街的咾咕石黃宅——和茶屋的基地在同一條街上。我是學生策展團隊的一員，參與佈展，並在中庭的閉幕論壇發言。</p></div><div class="g g3"><figure class="rv dk"><a href="../img/if8d04d03f7.jpg" target="_blank" rel="noopener"><img src="../img/if8d04d03f7.jpg" alt="我的猶太博物館平面，掛在老屋的牆上" loading="lazy"></a><figcaption>我的猶太博物館平面，掛在老屋的牆上</figcaption></figure><figure class="rv dk"><a href="../img/i9fcea4ce24.jpg" target="_blank" rel="noopener"><img src="../img/i9fcea4ce24.jpg" alt="主廳裡排開的一年級模型" loading="lazy"></a><figcaption>主廳裡排開的一年級模型</figcaption></figure><figure class="rv dk"><a href="../img/iffe1bcf399.jpg" target="_blank" rel="noopener"><img src="../img/iffe1bcf399.jpg" alt="鋪滿地面的小組長卷" loading="lazy"></a><figcaption>鋪滿地面的小組長卷</figcaption></figure></div><div class="g g3"><figure class="rv dk"><a href="../img/i201bfdd040.jpg" target="_blank" rel="noopener"><img src="../img/i201bfdd040.jpg" alt="和策展團隊一起佈展" loading="lazy"></a><figcaption>和策展團隊一起佈展</figcaption></figure><figure class="rv dk"><a href="../img/ic327412700.jpg" target="_blank" rel="noopener"><img src="../img/ic327412700.jpg" alt="中庭的策展論壇" loading="lazy"></a><figcaption>中庭的策展論壇</figcaption></figure><figure class="rv dk"><a href="../img/i87ba9eaa45.jpg" target="_blank" rel="noopener"><img src="../img/i87ba9eaa45.jpg" alt="在論壇上發言" loading="lazy"></a><figcaption>在論壇上發言</figcaption></figure></div>
+  <a class="top" href="#top">回到檔案 ↑</a>
+</section>
+<section class="proj" id="living-cells" style="--bg:#b0957a;--fg:#1e1d1a">
+  <div class="filetab"><span>CODE_05 //</span><span>2025 夏 · 威尼斯</span></div>
+  <header class="ph rv"><div class="pn">05</div><div class="pt"><h2>活的單元 <span class="zh">Living Cells</span></h2><p class="sub">可摺疊的市集推車｜威尼斯第六島 S. Giovanni Nuovo</p></div></header>
+  <div class="intro rv"><p class="lead">紀念品攤車佔據了整座島，讓它的歷史氛圍黯淡下來。我們把攤車重新組織成「活的單元」：白天展開成雙面三角形層架，晚上收回成立方體，把街道的寧靜還給城市。在廢棄的教堂廣場，我們把原本封閉的倉儲向公眾打開——讓收納本身成為一場表演。</p><dl><dt>機能</dt><dd>NCKU ARCH in Venice——串連台灣館與 2025 威尼斯建築雙年展的工作營</dd><dt>帶領</dt><dd>Brian McGrath 教授</dd><dt>時間</dt><dd>2025 年 7 月</dd><dt>團隊</dt><dd>張詠晴、曾語絜</dd><dt>我的角色</dt><dd>影片拍攝與剪輯、設計發想、概念圖、拼貼</dd></dl></div>
+  <div class="g g2"><figure class="rv"><a href="../img/if5f43f0fe9.jpg" target="_blank" rel="noopener"><img src="../img/if5f43f0fe9.jpg" alt="配置圖——攤車與重新開放的教堂廣場" loading="lazy"></a><figcaption>配置圖——攤車與重新開放的教堂廣場</figcaption></figure><figure class="rv"><a href="../img/idf26a61ce1.jpg" target="_blank" rel="noopener"><img src="../img/idf26a61ce1.jpg" alt="商業活動分析" loading="lazy"></a><figcaption>商業活動分析</figcaption></figure></div><div class="g g3"><figure class="rv"><a href="../img/i0c099b9800.jpg" target="_blank" rel="noopener"><img src="../img/i0c099b9800.jpg" alt="摺疊——方形攤車到三角形層架" loading="lazy"></a><figcaption>摺疊——方形攤車到三角形層架</figcaption></figure><figure class="rv"><a href="../img/i0ec8988b62.jpg" target="_blank" rel="noopener"><img src="../img/i0ec8988b62.jpg" alt="白天展開" loading="lazy"></a><figcaption>白天展開</figcaption></figure><figure class="rv"><a href="../img/i439b0da223.jpg" target="_blank" rel="noopener"><img src="../img/i439b0da223.jpg" alt="夜晚收納" loading="lazy"></a><figcaption>夜晚收納</figcaption></figure></div><div class="g g2"><figure class="rv dk"><a href="../img/i95b4aa3864.jpg" target="_blank" rel="noopener"><img src="../img/i95b4aa3864.jpg" alt="拼貼 01——沿著運河岸展開的層架" loading="lazy"></a><figcaption>拼貼 01——沿著運河岸展開的層架</figcaption></figure><figure class="rv dk"><a href="../img/iaf4339be59.jpg" target="_blank" rel="noopener"><img src="../img/iaf4339be59.jpg" alt="拼貼 02——教堂廣場，讓物流被看見" loading="lazy"></a><figcaption>拼貼 02——教堂廣場，讓物流被看見</figcaption></figure></div><div class="video rv"><iframe data-src="https://www.youtube.com/embed/videoseries?list=PLJpBVaE3s5foauvtk3eX1Nx3QccUFKXeR" title="Workshop films" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe><a class="yt" href="https://www.youtube.com/playlist?list=PLJpBVaE3s5foauvtk3eX1Nx3QccUFKXeR" target="_blank" rel="noopener"><span>▶</span> 在 YouTube 觀看工作營影片——由我拍攝與剪輯</a></div><div class="g g1"><figure class="rv dk"><a href="../img/i58010cb819.jpg" target="_blank" rel="noopener"><img src="../img/i58010cb819.jpg" alt="威尼斯期末評圖沙龍" loading="lazy"></a><figcaption>威尼斯期末評圖沙龍</figcaption></figure></div>
+  <a class="top" href="#top">回到檔案 ↑</a>
+</section>
+<section class="proj" id="sanctuary" style="--bg:#7a6450;--fg:#f2efe8">
+  <div class="filetab"><span>CODE_06 //</span><span>大二上 2025</span></div>
+  <header class="ph rv"><div class="pn">06</div><div class="pt"><h2>遁形所 <span class="zh">The Sanctuary of Withdrawal</span></h2><p class="sub">結合社區宗教空間的共居住宅</p></div></header>
+  <div class="intro rv"><p class="lead">「遁形所」源自對成語「無所遁形」的反向詮釋。調查基地時，我不斷繞行、避開它，這種想逃離與防禦的心理成為設計的起點。量體因應兩座廟宇向內退縮，即使被樹林包圍，仍是一種可感知卻被遮蔽的存在。包覆性的牆體、小尺度開口與視線導引，讓居民可以自由選擇隱蔽或觀看，把恐懼轉化為可居住的秩序——一座共享卻保有內在距離的住宅。</p><dl><dt>課程</dt><dd>大二上 2025</dd><dt>指導老師</dt><dd>曾雅欣</dd><dt>基地</dt><dd>台南北區永祥里服務中心</dd><dt>機能</dt><dd>集合住宅＋社區心靈空間</dd><dt>類型</dt><dd>個人｜鉛筆、實體模型</dd></dl></div>
+  <div class="g g3"><figure class="rv"><a href="../img/ief0729cc5e.jpg" target="_blank" rel="noopener"><img src="../img/ief0729cc5e.jpg" alt="逃離——炭筆概念圖" loading="lazy"></a><figcaption>逃離——炭筆概念圖</figcaption></figure><figure class="rv"><a href="../img/i6cb8339ae2.jpg" target="_blank" rel="noopener"><img src="../img/i6cb8339ae2.jpg" alt="遮蔽——由外部、1F、2F、B1 看出去的視角" loading="lazy"></a><figcaption>遮蔽——由外部、1F、2F、B1 看出去的視角</figcaption></figure><figure class="rv"><a href="../img/i1b5c0129bd.jpg" target="_blank" rel="noopener"><img src="../img/i1b5c0129bd.jpg" alt="避難——機能配置圖" loading="lazy"></a><figcaption>避難——機能配置圖</figcaption></figure></div><div class="g g3"><figure class="rv"><a href="../img/i9af8f6aff1.jpg" target="_blank" rel="noopener"><img src="../img/i9af8f6aff1.jpg" alt="配置圖 1:200" loading="lazy"></a><figcaption>配置圖 1:200</figcaption></figure><figure class="rv"><a href="../img/id6551f1a04.jpg" target="_blank" rel="noopener"><img src="../img/id6551f1a04.jpg" alt="1F 平面 1:100" loading="lazy"></a><figcaption>1F 平面 1:100</figcaption></figure><figure class="rv"><a href="../img/i9a678dc8a5.jpg" target="_blank" rel="noopener"><img src="../img/i9a678dc8a5.jpg" alt="2/3F、4F 平面，單元 1:50" loading="lazy"></a><figcaption>2/3F、4F 平面，單元 1:50</figcaption></figure></div><div class="g g2"><figure class="rv"><a href="../img/i23e4788537.jpg" target="_blank" rel="noopener"><img src="../img/i23e4788537.jpg" alt="爆炸圖" loading="lazy"></a><figcaption>爆炸圖</figcaption></figure><figure class="rv"><a href="../img/ie7337fa0a8.jpg" target="_blank" rel="noopener"><img src="../img/ie7337fa0a8.jpg" alt="A-A’、B-B’ 剖面 1:100" loading="lazy"></a><figcaption>A-A’、B-B’ 剖面 1:100</figcaption></figure></div><div class="g g2"><figure class="rv"><a href="../img/i2fc10705fe.jpg" target="_blank" rel="noopener"><img src="../img/i2fc10705fe.jpg" alt="北向立面 1:100" loading="lazy"></a><figcaption>北向立面 1:100</figcaption></figure><figure class="rv"><a href="../img/ia6389179f1.jpg" target="_blank" rel="noopener"><img src="../img/ia6389179f1.jpg" alt="南向立面 1:100" loading="lazy"></a><figcaption>南向立面 1:100</figcaption></figure></div><div class="tx rv"><h3>不對等的觀看</h3><p>格柵、曲面、小尺度開口與斜牆限制了視線，同時保有空間的通透性。從內部可以向外窺視，外部則感受到牆體的壓迫。心靈空間設在建築最高處：仰望的對象從具體的信仰符號，轉向無邊的天空與自然萬物。透過鑽入平台、走向開闊之處的身體動作，居民在空間轉換中整理情緒，並重新與世界建立連結。</p></div><div class="tx rv"><h3>可以躲藏的地方</h3><p>外部世界帶來的壓力往往混亂且難以預期，因此每個居住單元都有規律的尺度，作為安定的日常基礎；走道則保留彎曲、狹窄與轉折，像巷弄一樣可以暫時躲藏、喘息。地下室與私人區域的入口沉入地面或隱沒於牆中，讓「進入」本身成為一種心理轉換。地下公共空間對外開放，為需要喘息的人保留一處可以短暫避難的地方。</p></div><div class="g g1"><figure class="rv dk"><a href="../img/ib5726ca166.jpg" target="_blank" rel="noopener"><img src="../img/ib5726ca166.jpg" alt="最終模型——瓦楞紙" loading="lazy"></a><figcaption>最終模型——瓦楞紙</figcaption></figure></div><div class="g g2"><figure class="rv dk"><a href="../img/i835747ddc6.jpg" target="_blank" rel="noopener"><img src="../img/i835747ddc6.jpg" alt="開放的開間與打孔立面" loading="lazy"></a><figcaption>開放的開間與打孔立面</figcaption></figure><figure class="rv dk"><a href="../img/i72c01364ef.jpg" target="_blank" rel="noopener"><img src="../img/i72c01364ef.jpg" alt="發展模型——包覆單元盒的穿孔表皮" loading="lazy"></a><figcaption>發展模型——包覆單元盒的穿孔表皮</figcaption></figure></div><div class="g g4"><figure class="rv dk"><a href="../img/i32e0e9b715.jpg" target="_blank" rel="noopener"><img src="../img/i32e0e9b715.jpg" alt="研究模型" loading="lazy"></a><figcaption>研究模型</figcaption></figure><figure class="rv dk"><a href="../img/i28ca0ac1ef.jpg" target="_blank" rel="noopener"><img src="../img/i28ca0ac1ef.jpg" alt="灰紙板研究" loading="lazy"></a><figcaption>灰紙板研究</figcaption></figure><figure class="rv dk"><a href="../img/i98a1d2b279.jpg" target="_blank" rel="noopener"><img src="../img/i98a1d2b279.jpg" alt="傾斜的牆" loading="lazy"></a><figcaption>傾斜的牆</figcaption></figure><figure class="rv dk"><a href="../img/i1c8989845d.jpg" target="_blank" rel="noopener"><img src="../img/i1c8989845d.jpg" alt="俯視" loading="lazy"></a><figcaption>俯視</figcaption></figure></div>
+  <a class="top" href="#top">回到檔案 ↑</a>
+</section>
+<section class="proj" id="punch-and-clip" style="--bg:#3a342d;--fg:#f2efe8">
+  <div class="filetab"><span>CODE_07 //</span><span>大二上 2025</span></div>
+  <header class="ph rv"><div class="pn">07</div><div class="pt"><h2>打洞器／推夾器 <span class="zh">Punch &amp; Clip</span></h2><p class="sub">物件轉譯——從文具到公共廁所</p></div></header>
+  <div class="intro rv"><p class="lead">本設計以打洞器與推夾器為研究對象，轉譯它們對紙張「穿透」與「收攏」的操作關係。我從物件的外觀、運動軌跡、內部構造與施力方向出發，將實體物件符號化並轉譯為抽象圖示，再發展為空間概念。層層疊疊的界面、貫穿牆面的懸樑與偏心圓，回應打洞器的施力軌跡；夾持與封合的構成邏輯則形塑其餘部分。最終成為一座公共廁所，以水作為儲存與流動的隱喻，讓工具的行為延伸為日常使用中可以被感知的空間經驗。</p><dl><dt>課程</dt><dd>大二上 2025</dd><dt>指導老師</dt><dd>董睿瀅</dd><dt>機能</dt><dd>公共廁所</dd><dt>類型</dt><dd>個人｜鉛筆、炭筆、模型</dd></dl></div>
+  <div class="g g1"><figure class="rv"><a href="../img/iaa90c4a07d.jpg" target="_blank" rel="noopener"><img src="../img/iaa90c4a07d.jpg" alt="鉛筆圖——兩件工具轉譯成同一個空間形體，以及由上方看見的打洞軌跡" loading="lazy"></a><figcaption>鉛筆圖——兩件工具轉譯成同一個空間形體，以及由上方看見的打洞軌跡</figcaption></figure></div><div class="tx rv"><h3>原型與轉譯</h3><p>每件工具先如實描繪，再進行轉譯：2D 中，它的外輪廓與活動零件化為力的線條；3D 中，零件被拆解，再重組為空間的碎片。</p></div><div class="g g1"><figure class="rv"><a href="../img/ie52b9dbcc5.jpg" target="_blank" rel="noopener"><img src="../img/ie52b9dbcc5.jpg" alt="打洞器與推夾器——上排為 2D、3D 原型，下排為對應的轉譯" loading="lazy"></a><figcaption>打洞器與推夾器——上排為 2D、3D 原型，下排為對應的轉譯</figcaption></figure></div><div class="g g3"><figure class="rv"><a href="../img/i776e9cfd3b.jpg" target="_blank" rel="noopener"><img src="../img/i776e9cfd3b.jpg" alt="概念圖板——收納、施力路徑、層疊" loading="lazy"></a><figcaption>概念圖板——收納、施力路徑、層疊</figcaption></figure><figure class="rv"><a href="../img/i096ec1f4ef.jpg" target="_blank" rel="noopener"><img src="../img/i096ec1f4ef.jpg" alt="平面 1:20" loading="lazy"></a><figcaption>平面 1:20</figcaption></figure><figure class="rv"><a href="../img/i9c021b6d03.jpg" target="_blank" rel="noopener"><img src="../img/i9c021b6d03.jpg" alt="透視圖" loading="lazy"></a><figcaption>透視圖</figcaption></figure></div><div class="tx rv"><h3>把行走變成一套機構</h3><p>模型主要探索兩件工具使用時的動態：紙的張力與堆疊，表現打洞器受手部壓力造成的扭曲、推夾器收合時的彈簧運作，工具貫穿紙張則讓它變形、轉換形態。使用者在廁所中的行走被設定為一連串明確的動作，如同工具運作本身——想像自己是一枚小夾子，或一張被收納的紙片，隨著步伐登高、旋轉、定位，逐漸被納入系統，最後輕盈地被釋放，離開空間。</p></div><div class="g g1"><figure class="rv dk"><a href="../img/i481e4d30f8.jpg" target="_blank" rel="noopener"><img src="../img/i481e4d30f8.jpg" alt="最終模型" loading="lazy"></a><figcaption>最終模型</figcaption></figure></div><div class="g g4"><figure class="rv dk"><a href="../img/i8216a9bfd0.jpg" target="_blank" rel="noopener"><img src="../img/i8216a9bfd0.jpg" alt="草模，俯視" loading="lazy"></a><figcaption>草模，俯視</figcaption></figure><figure class="rv dk"><a href="../img/icd18ae3373.jpg" target="_blank" rel="noopener"><img src="../img/icd18ae3373.jpg" alt="草模——木條圓筒" loading="lazy"></a><figcaption>草模——木條圓筒</figcaption></figure><figure class="rv dk"><a href="../img/ia5ba6f9dac.jpg" target="_blank" rel="noopener"><img src="../img/ia5ba6f9dac.jpg" alt="草模，斜角" loading="lazy"></a><figcaption>草模，斜角</figcaption></figure><figure class="rv dk"><a href="../img/i56c2576c1e.jpg" target="_blank" rel="noopener"><img src="../img/i56c2576c1e.jpg" alt="草模——階梯狀的環" loading="lazy"></a><figcaption>草模——階梯狀的環</figcaption></figure></div><div class="g g3"><figure class="rv dk"><a href="../img/id010536841.jpg" target="_blank" rel="noopener"><img src="../img/id010536841.jpg" alt="紙模研究" loading="lazy"></a><figcaption>紙模研究</figcaption></figure><figure class="rv dk"><a href="../img/if82458b16f.jpg" target="_blank" rel="noopener"><img src="../img/if82458b16f.jpg" alt="繩子研究" loading="lazy"></a><figcaption>繩子研究</figcaption></figure><figure class="rv dk"><a href="../img/i475eab1d85.jpg" target="_blank" rel="noopener"><img src="../img/i475eab1d85.jpg" alt="木棒研究" loading="lazy"></a><figcaption>木棒研究</figcaption></figure></div>
+  <a class="top" href="#top">回到檔案 ↑</a>
+</section>
+<div class="year rv" aria-hidden="true" data-y="2026"><span>FILE_2026</span><b>2026</b></div>
+<section class="proj" id="thermal-tectonics" style="--bg:#c9cdcd;--fg:#1e1d1a">
+  <div class="filetab"><span>CODE_08 //</span><span>2026 冬</span></div>
+  <header class="ph rv"><div class="pn">08</div><div class="pt"><h2>熱能構造 <span class="zh">Thermal Tectonics</span></h2><p class="sub">台灣街屋的外掛式立面</p></div></header>
+  <div class="intro rv"><p class="lead">一套改造構件，用螺栓組裝的鍍鋅管格架取代鐵窗陽台，每 25 公分預先鑽孔。居民可以自行插上掀板、層架、滑輪曬衣架與植栽；擴張網統一了整個立面。掀板調節遮陽與通風，晾衣兼作遮陽，冷氣排水則用來澆灌植物。</p><dl><dt>機能</dt><dd>熱能構造工作營</dd><dt>時間</dt><dd>2026 年冬</dd><dt>基地</dt><dd>台南善化車站周邊街屋</dd><dt>團隊</dt><dd>第一組｜5 人</dd><dt>我的角色</dt><dd>以 Grasshopper 進行氣候與熱舒適度分析</dd><dt>使用工具</dt><dd>Rhino、Grasshopper</dd></dl></div>
+  <div class="g g2"><figure class="rv"><a href="../img/i00abb887eb.jpg" target="_blank" rel="noopener"><img src="../img/i00abb887eb.jpg" alt="改造立面 1:75——收起時" loading="lazy"></a><figcaption>改造立面 1:75——收起時</figcaption></figure><figure class="rv"><a href="../img/i6173418d1d.jpg" target="_blank" rel="noopener"><img src="../img/i6173418d1d.jpg" alt="改造立面 1:75——使用中" loading="lazy"></a><figcaption>改造立面 1:75——使用中</figcaption></figure></div><div class="tx rv"><h3>我負責的部分——解讀立面的氣候</h3><p>我用 Grasshopper 建立小組的環境分析，模擬現有立面上熱與濕氣的分布，再研究陽台區域的熱舒適度。分析圖指出立面哪裡過熱、哪裡潮濕、哪裡是人可以舒適停留的位置——作為配置遮陽板、開口、晾衣與植栽的依據。</p></div><div class="g g2"><figure class="rv"><a href="../img/ic32efd90af.jpg" target="_blank" rel="noopener"><img src="../img/ic32efd90af.jpg" alt="冷熱氣候立面" loading="lazy"></a><figcaption>冷熱氣候立面</figcaption></figure><figure class="rv"><a href="../img/i8cdc0706ab.jpg" target="_blank" rel="noopener"><img src="../img/i8cdc0706ab.jpg" alt="乾濕氣候立面" loading="lazy"></a><figcaption>乾濕氣候立面</figcaption></figure></div><div class="g g1"><figure class="rv"><a href="../img/i0653208ab0.jpg" target="_blank" rel="noopener"><img src="../img/i0653208ab0.jpg" alt="爆炸等角圖——框架、掀板、擴張網、曬衣軌" loading="lazy"></a><figcaption>爆炸等角圖——框架、掀板、擴張網、曬衣軌</figcaption></figure></div><div class="g g3"><figure class="rv"><a href="../img/i9936852af2.jpg" target="_blank" rel="noopener"><img src="../img/i9936852af2.jpg" alt="01 嘻哈之家" loading="lazy"></a><figcaption>01 嘻哈之家</figcaption></figure><figure class="rv"><a href="../img/id8de99fa74.jpg" target="_blank" rel="noopener"><img src="../img/id8de99fa74.jpg" alt="02 數位遊牧者" loading="lazy"></a><figcaption>02 數位遊牧者</figcaption></figure><figure class="rv"><a href="../img/ia449008e84.jpg" target="_blank" rel="noopener"><img src="../img/ia449008e84.jpg" alt="03 小酒莊" loading="lazy"></a><figcaption>03 小酒莊</figcaption></figure></div>
+  <a class="top" href="#top">回到檔案 ↑</a>
+</section>
+<section class="proj" id="body-as-key" style="--bg:#949da4;--fg:#1e1d1a">
+  <div class="filetab"><span>CODE_09 //</span><span>大二下 2026</span></div>
+  <header class="ph rv"><div class="pn">09</div><div class="pt"><h2>知鎖倚 <span class="zh">The Body as Key</span></h2><p class="sub">門檻裝置｜台南孔廟</p></div></header>
+  <div class="intro rv"><p class="lead">把文昌閣內的一段通道想像成一把巨大的鎖，參觀者成為鑰匙：要前進，就得彎腰、轉身、低頭，對準大小不一的開口。「進入」不再理所當然，而成為一種身體行為——被篩選、被制約，正如孔廟早已存在的那些看不見的門檻：門票、年齡與身分。</p><dl><dt>課程</dt><dd>和而不同——大二下 2026</dd><dt>指導老師</dt><dd>Eason Su</dd><dt>基地</dt><dd>台南孔廟文昌閣</dd><dt>類型</dt><dd>裝置｜個人</dd><dt>模型比例</dt><dd>1:20</dd></dl></div>
+  <div class="g g1"><figure class="rv"><a href="../img/idc17d70756.jpg" target="_blank" rel="noopener"><img src="../img/idc17d70756.jpg" alt="一連串的鎖——每一道框都要求身體換一種姿態" loading="lazy"></a><figcaption>一連串的鎖——每一道框都要求身體換一種姿態</figcaption></figure></div><div class="tx rv"><h3>詢問與觀看</h3><p>我從孔廟的大門出發，追溯門檻如何延伸為制度與身分。孩子因為身體尺度而難以跨越高低差；遊客被門票分類；連觀看與觸摸都可能要額外付費。這些邊界看似自然，其實是由設計與規範所生產出來的。</p></div><div class="g g2"><figure class="rv dk"><a href="../img/i912f9c69cf.jpg" target="_blank" rel="noopener"><img src="../img/i912f9c69cf.jpg" alt="基地踏查：地面是第一道門檻" loading="lazy"></a><figcaption>基地踏查：地面是第一道門檻</figcaption></figure><figure class="rv"><a href="../img/i5d1f358d3e.jpg" target="_blank" rel="noopener"><img src="../img/i5d1f358d3e.jpg" alt="介面接縫研究——草地、雨水、磚、門鎖" loading="lazy"></a><figcaption>介面接縫研究——草地、雨水、磚、門鎖</figcaption></figure></div><div class="g g2"><figure class="rv"><a href="../img/icccf89b6e6.jpg" target="_blank" rel="noopener"><img src="../img/icccf89b6e6.jpg" alt="草模一——放大的磚" loading="lazy"></a><figcaption>草模一——放大的磚</figcaption></figure><figure class="rv dk"><a href="../img/iab75154cda.jpg" target="_blank" rel="noopener"><img src="../img/iab75154cda.jpg" alt="草模一" loading="lazy"></a><figcaption>草模一</figcaption></figure></div><div class="g g2"><figure class="rv"><a href="../img/i106c8b50ea.jpg" target="_blank" rel="noopener"><img src="../img/i106c8b50ea.jpg" alt="草模二——可以感覺到的門檻" loading="lazy"></a><figcaption>草模二——可以感覺到的門檻</figcaption></figure><figure class="rv dk"><a href="../img/i248bc853d7.jpg" target="_blank" rel="noopener"><img src="../img/i248bc853d7.jpg" alt="草模二" loading="lazy"></a><figcaption>草模二</figcaption></figure></div><div class="g g1"><figure class="rv"><a href="../img/i38858d4c1e.jpg" target="_blank" rel="noopener"><img src="../img/i38858d4c1e.jpg" alt="A-A’ 剖面、文昌閣平面與樓梯研究" loading="lazy"></a><figcaption>A-A’ 剖面、文昌閣平面與樓梯研究</figcaption></figure></div><div class="tx rv"><h3>設計概念</h3><p>整個空間是一套巨大的鎖具系統，人則是被測試的鑰匙。穿越時，人必須調整姿態對準每一個開口。材料沿著路徑變化，並隨使用而磨損——這條通道記錄了每一個走過的人。</p></div><div class="g g3"><figure class="rv"><a href="../img/i35870b2ef6.jpg" target="_blank" rel="noopener"><img src="../img/i35870b2ef6.jpg" alt="門與鎖的分析圖、B-B’ 剖面" loading="lazy"></a><figcaption>門與鎖的分析圖、B-B’ 剖面</figcaption></figure><figure class="rv"><a href="../img/i33f3040a85.jpg" target="_blank" rel="noopener"><img src="../img/i33f3040a85.jpg" alt="等角透視——文昌閣內的通道" loading="lazy"></a><figcaption>等角透視——文昌閣內的通道</figcaption></figure><figure class="rv"><a href="../img/i6e9270fd99.jpg" target="_blank" rel="noopener"><img src="../img/i6e9270fd99.jpg" alt="時間／磨損分析圖" loading="lazy"></a><figcaption>時間／磨損分析圖</figcaption></figure></div><div class="g g3"><figure class="rv"><a href="../img/i67de5ae54d.jpg" target="_blank" rel="noopener"><img src="../img/i67de5ae54d.jpg" alt="最終模型" loading="lazy"></a><figcaption>最終模型</figcaption></figure><figure class="rv"><a href="../img/i3d9b2799de.jpg" target="_blank" rel="noopener"><img src="../img/i3d9b2799de.jpg" alt="模型細部" loading="lazy"></a><figcaption>模型細部</figcaption></figure><figure class="rv"><a href="../img/i559d0b4aec.jpg" target="_blank" rel="noopener"><img src="../img/i559d0b4aec.jpg" alt="置入文昌閣殼體中的模型" loading="lazy"></a><figcaption>置入文昌閣殼體中的模型</figcaption></figure></div>
+  <a class="top" href="#top">回到檔案 ↑</a>
+</section>
+<section class="proj" id="run-in-the-classroom" style="--bg:#5f6a73;--fg:#f2efe8">
+  <div class="filetab"><span>CODE_10 //</span><span>大二下 2026</span></div>
+  <header class="ph rv"><div class="pn">10</div><div class="pt"><h2>請在教室奔跑 <span class="zh">Run in the Classroom</span></h2><p class="sub">學習、製作與文化的空間再利用</p></div></header>
+  <div class="intro rv"><p class="lead">孔廟的門，曾經對應著儒學教室裡知識的流動與祭祀的儀式，區隔了神聖與世俗。如今孔廟成了城市共享的公園。我把這種「開與闔」轉化為一道牆——一座橫跨泮池與舊操場的學習與修復中心，讓教室、工藝空間與閱覽室共享同一片陰影。</p><dl><dt>課程</dt><dd>文化延續與修復——大二下 2026</dd><dt>指導老師</dt><dd>Chia-Yi Chou</dd><dt>基地</dt><dd>台南孔廟與忠義國小</dd><dt>類型</dt><dd>個人</dd></dl></div>
+  <div class="g g3"><figure class="rv dk"><a href="../img/i34441c9f8c.jpg" target="_blank" rel="noopener"><img src="../img/i34441c9f8c.jpg" alt="框景" loading="lazy"></a><figcaption>框景</figcaption></figure><figure class="rv dk"><a href="../img/idb94d70763.jpg" target="_blank" rel="noopener"><img src="../img/idb94d70763.jpg" alt="廊道與結構" loading="lazy"></a><figcaption>廊道與結構</figcaption></figure><figure class="rv dk"><a href="../img/i763283c506.jpg" target="_blank" rel="noopener"><img src="../img/i763283c506.jpg" alt="窗與牆" loading="lazy"></a><figcaption>窗與牆</figcaption></figure></div><div class="g g4"><figure class="rv dk"><a href="../img/id28ea273f4.jpg" target="_blank" rel="noopener"><img src="../img/id28ea273f4.jpg" alt="黏土研究" loading="lazy"></a><figcaption>黏土研究</figcaption></figure><figure class="rv dk"><a href="../img/i007cc5eb8c.jpg" target="_blank" rel="noopener"><img src="../img/i007cc5eb8c.jpg" alt="草模" loading="lazy"></a><figcaption>草模</figcaption></figure><figure class="rv"><a href="../img/i9569ee9b47.jpg" target="_blank" rel="noopener"><img src="../img/i9569ee9b47.jpg" alt="等角透視，期中評圖" loading="lazy"></a><figcaption>等角透視，期中評圖</figcaption></figure><figure class="rv"><a href="../img/i9301c0429e.jpg" target="_blank" rel="noopener"><img src="../img/i9301c0429e.jpg" alt="摺疊的牆，炭筆" loading="lazy"></a><figcaption>摺疊的牆，炭筆</figcaption></figure></div><div class="g g1"><figure class="rv"><a href="../img/i3528a5daf1.jpg" target="_blank" rel="noopener"><img src="../img/i3528a5daf1.jpg" alt="1F 平面 1:100" loading="lazy"></a><figcaption>1F 平面 1:100</figcaption></figure></div><div class="g g2"><figure class="rv"><a href="../img/i67fa0cc66b.jpg" target="_blank" rel="noopener"><img src="../img/i67fa0cc66b.jpg" alt="配置圖 1:500" loading="lazy"></a><figcaption>配置圖 1:500</figcaption></figure><figure class="rv"><a href="../img/ie06f35efc3.jpg" target="_blank" rel="noopener"><img src="../img/ie06f35efc3.jpg" alt="2F 平面 1:100" loading="lazy"></a><figcaption>2F 平面 1:100</figcaption></figure></div><div class="g g1"><figure class="rv"><a href="../img/i670e5bed98.jpg" target="_blank" rel="noopener"><img src="../img/i670e5bed98.jpg" alt="A-A’ 剖面 1:100——向泮池下降的階梯" loading="lazy"></a><figcaption>A-A’ 剖面 1:100——向泮池下降的階梯</figcaption></figure></div><div class="g g1"><figure class="rv"><a href="../img/i35272fff5b.jpg" target="_blank" rel="noopener"><img src="../img/i35272fff5b.jpg" alt="B-B’ 剖面 1:100" loading="lazy"></a><figcaption>B-B’ 剖面 1:100</figcaption></figure></div><div class="g g2"><figure class="rv dk"><a href="../img/i77eb2a8e5e.jpg" target="_blank" rel="noopener"><img src="../img/i77eb2a8e5e.jpg" alt="最終模型" loading="lazy"></a><figcaption>最終模型</figcaption></figure><figure class="rv dk"><a href="../img/iadd49f96ae.jpg" target="_blank" rel="noopener"><img src="../img/iadd49f96ae.jpg" alt="藍光下的最終模型" loading="lazy"></a><figcaption>藍光下的最終模型</figcaption></figure></div><div class="tx rv"><h3>結論</h3><p>這道牆不只是邊界：它重新組織了泮池、舊操場與修復園區。打開時，讓風、光與人穿過；關上時，提供遮蔭與停留的地方——不同世代在同一片陰影下相遇。</p></div><div class="g g3"><figure class="rv dk"><a href="../img/i8ac2525327.jpg" target="_blank" rel="noopener"><img src="../img/i8ac2525327.jpg" alt="摺疊的牆" loading="lazy"></a><figcaption>摺疊的牆</figcaption></figure><figure class="rv"><a href="../img/i85153df53b.jpg" target="_blank" rel="noopener"><img src="../img/i85153df53b.jpg" alt="剖面模型" loading="lazy"></a><figcaption>剖面模型</figcaption></figure><figure class="rv dk"><a href="../img/ia426d4d746.jpg" target="_blank" rel="noopener"><img src="../img/ia426d4d746.jpg" alt="屋頂結構研究" loading="lazy"></a><figcaption>屋頂結構研究</figcaption></figure></div>
+  <a class="top" href="#top">回到檔案 ↑</a>
+</section>
+<section class="proj" id="anping" style="--bg:#2d3338;--fg:#f2efe8">
+  <div class="filetab"><span>CODE_11 //</span><span>2026 夏</span></div>
+  <header class="ph rv"><div class="pn">11</div><div class="pt"><h2>安平：一磚一瓦 <span class="zh">Anping: Brick by Brick</span></h2><p class="sub">老聚落的 AR 導覽</p></div></header>
+  <div class="intro rv"><p class="lead">一套數位導覽，把安平層層疊疊的殖民、戰爭與貿易歷史，轉化為一段老聚落散步。參觀者跟著尋寶地圖走，在古蹟掃描 QR code 以 AR 看見過去，並在 AR 留言檔案中留下自己的想法給未來的訪客。</p><dl><dt>機能</dt><dd>藝術 × 設計國際工作營——安平老聚落再生</dd><dt>時間</dt><dd>2026 年夏</dd><dt>團隊</dt><dd>6 人，台灣與日本學生</dd><dt>我的角色</dt><dd>地圖、導覽手冊、設計發想</dd></dl></div>
+  <div class="g g1"><figure class="rv"><a href="../img/ibd5dc35945.jpg" target="_blank" rel="noopener"><img src="../img/ibd5dc35945.jpg" alt="導覽手冊內頁——由我設計" loading="lazy"></a><figcaption>導覽手冊內頁——由我設計</figcaption></figure></div><div class="g g3"><figure class="rv"><a href="../img/i74e836e889.jpg" target="_blank" rel="noopener"><img src="../img/i74e836e889.jpg" alt="發想——遊戲概念地圖" loading="lazy"></a><figcaption>發想——遊戲概念地圖</figcaption></figure><figure class="rv"><a href="../img/i010ef0c440.jpg" target="_blank" rel="noopener"><img src="../img/i010ef0c440.jpg" alt="地圖——依類型標示的景點" loading="lazy"></a><figcaption>地圖——依類型標示的景點</figcaption></figure><figure class="rv"><a href="../img/i7d4f83780a.jpg" target="_blank" rel="noopener"><img src="../img/i7d4f83780a.jpg" alt="手冊——附 QR code 的封面" loading="lazy"></a><figcaption>手冊——附 QR code 的封面</figcaption></figure></div>
+  <a class="top" href="#top">回到檔案 ↑</a>
+</section>
+</div>
+
+<section class="about" id="about"><div class="wrap">
+  <div class="sec-h"><h2>關於我</h2><span>arielislucky@gmail.com</span></div>
+  <div class="cols">
+    <div><h3>學歷與經歷</h3><ul>
+      <li>國立成功大學建築學系<span>大三 · 就讀中</span></li>
+      <li>成大建築系學會會長<span>2026 年 7 月起 · 成立數位股，建置系上資源共享平台「築藏 ARCH COMMONS」</span></li>
+      <li>成大建築一年級設計展 策展團隊<span>台南信義街咾咕石黃宅 · 2025</span></li>
+      <li>2025 年系上學生競圖 兩項特別獎<span>團隊作品「明日遺跡」· 負責發想、腳本與影片</span></li>
+    </ul></div>
+    <div><h3>工作營與海外經驗</h3><ul>
+      <li>NCKU ARCH in Venice<span>威尼斯 · 2025 年 7 月 · 與建築雙年展同期</span></li>
+      <li>熱能構造工作營<span>2026 年冬 · 以 Grasshopper 進行氣候分析</span></li>
+      <li>藝術 × 設計國際工作營<span>台南安平 · 2026 年夏 · 與日本筑波大學合作</span></li>
+      <li>英語遊學<span>菲律賓 · 一個月</span></li>
+    </ul></div>
+    <div><h3>技能與語言</h3><ul>
+      <li>手繪——鉛筆、墨線、炭筆</li>
+      <li>實體模型——紙板、木料、石膏、複合媒材</li>
+      <li>Rhino, Grasshopper, SketchUp</li>
+      <li>Adobe Photoshop, Illustrator, InDesign</li>
+      <li>影片拍攝與剪輯</li>
+      <li>中文（母語）· 英文（多益 760）· 日文（大學課程）</li>
+    </ul></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 張詠晴 Yung-Ching Chang</span><a href="#top">回到檔案 ↑</a></div></footer>
+
+<script>
+{
+  const framed = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
+  if (!framed) {
+    for (const v of document.querySelectorAll('.video')) {
+      const f = v.querySelector('iframe');
+      f.src = f.dataset.src;
+      v.classList.add('on');
+    }
+  }
+  for (const dd of document.querySelectorAll('.dd')) {
+    const b = dd.querySelector('button');
+    const set = (on) => { dd.classList.toggle('open', on); b.setAttribute('aria-expanded', on); };
+    b.addEventListener('click', (e) => { e.stopPropagation(); const on = !dd.classList.contains('open'); document.querySelectorAll('.dd.open').forEach((o) => { if (o !== dd) { o.classList.remove('open'); o.querySelector('button').setAttribute('aria-expanded', false); } }); set(on); });
+    if (matchMedia('(hover: hover)').matches) { dd.addEventListener('mouseenter', () => set(true)); dd.addEventListener('mouseleave', () => set(false)); }
+    dd.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => set(false)));
+  }
+  document.addEventListener('click', () => document.querySelectorAll('.dd.open').forEach((o) => { o.classList.remove('open'); o.querySelector('button').setAttribute('aria-expanded', false); }));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') document.querySelectorAll('.dd.open').forEach((o) => { o.classList.remove('open'); const b = o.querySelector('button'); b.setAttribute('aria-expanded', false); b.focus(); }); });
+  // languages: English and Chinese are hand-written pages; the rest open the English page through Google Translate
+  (function () {
+    const SITE = 'https://e74136194-yungching.github.io/portfolio/';
+    const proxyHost = (h) => h.replace(/-/g, '--').replace(/\./g, '-') + '.translate.goog';
+    const u = new URL(SITE);
+    const isZh = document.documentElement.lang.startsWith('zh');
+    const onProxy = location.hostname.endsWith('.translate.goog');
+    const cur = onProxy ? (new URLSearchParams(location.search).get('_x_tr_tl') || 'en') : (isZh ? 'zh-TW' : 'en');
+    document.querySelectorAll('a.lang').forEach((a) => {
+      const l = a.dataset.lang;
+      if (l === 'en') a.href = onProxy ? SITE : (isZh ? '../' : '#top');
+      else if (l === 'zh-TW') a.href = onProxy ? SITE + 'zh/' : (isZh ? '#top' : 'zh/');
+      else a.href = 'https://' + proxyHost(u.hostname) + u.pathname + '?_x_tr_sl=en&_x_tr_tl=' + l + '&_x_tr_hl=' + l;
+      if (l === cur) a.setAttribute('aria-current', 'true');
+    });
+    const lab = document.querySelector('.ddl .cur');
+    if (lab) lab.textContent = cur === 'zh-TW' ? '中' : cur.split('-')[0].toUpperCase();
+  })();
+  // live map: loads Leaflet + CARTO tiles; if anything fails the hand-drawn schematic stays
+  (function () {
+    const live = document.querySelector('.map-live'), fall = document.querySelector('.map-fallback');
+    const data = JSON.parse(document.getElementById('sites-data').textContent);
+    if (!live) return;
+    const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+    const js = document.createElement('script'); js.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+    js.onload = () => {
+      try {
+        const L = window.L;
+        live.hidden = false; fall.hidden = true;
+        const map = L.map('lmap', { scrollWheelZoom: false, zoomSnap: 0.25, attributionControl: true });
+        // basemap: Esri light-grey canvas (no labels, no key); falls back to OpenStreetMap if it fails
+        const esri = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+          maxZoom: 19, maxNativeZoom: 16,
+          attribution: 'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        }).addTo(map);
+        let fails = 0;
+        esri.on('tileerror', () => {
+          if (++fails === 4) {
+            map.removeLayer(esri);
+            document.getElementById('lmap').classList.add('osm');
+            L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19,
+              attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
+          }
+        });
+        const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+        for (const p of data) {
+          const m = L.marker([p.lat, p.lon], { icon: L.divIcon({ className: 'lpin', html: '<b>' + esc(p.nums) + '</b>', iconSize: [0, 0] }), keyboard: true, title: p.place + ': ' + p.title, riseOnHover: true }).addTo(map);
+          m.bindTooltip('<em>' + esc(p.place) + '</em>' + esc(p.title), { direction: 'top', offset: [0, -18], className: 'ltip' });
+          m.on('click', () => { location.hash = p.href; });
+          m.on('keypress', (e) => { if (e.originalEvent.key === 'Enter') location.hash = p.href; });
+        }
+        const tainan = L.latLngBounds(data.filter((p) => p.city).map((p) => [p.lat, p.lon])).pad(0.18);
+        const views = { tainan: ['台灣 · 台南', () => map.flyToBounds(tainan, { duration: 1.2 })],
+                        shanhua: ['台南 · 善化', () => map.flyTo([23.1334, 120.3067], 15, { duration: 1.4 })],
+                        venice: ['義大利 · 威尼斯', () => map.flyTo([45.4357, 12.3428], 16, { duration: 1.6 })],
+                        berlin: ['德國 · 柏林', () => map.flyTo([52.5021, 13.3953], 16, { duration: 1.6 })] };
+        map.fitBounds(tainan);
+        const title = document.getElementById('lmap-title');
+        document.querySelectorAll('.views button').forEach((b) => {
+          b.setAttribute('aria-pressed', b.dataset.view === 'tainan');
+          b.addEventListener('click', () => {
+            document.querySelectorAll('.views button').forEach((x) => x.setAttribute('aria-pressed', x === b));
+            title.textContent = views[b.dataset.view][0]; views[b.dataset.view][1]();
+          });
+        });
+        map.on('focus', () => map.scrollWheelZoom.enable()); map.on('blur', () => map.scrollWheelZoom.disable());
+      } catch (e) { live.hidden = true; fall.hidden = false; }
+    };
+    js.onerror = () => {};
+    document.head.append(css, js);
+  })();
+  const items = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('js');
+    const io = new IntersectionObserver((es) => {
+      for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach((el) => io.observe(el));
+  }
+}
+</script>
+</body>
+</html>
