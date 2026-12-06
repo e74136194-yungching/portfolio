@@ -52,7 +52,38 @@ nav.top .menu a{display:grid;grid-template-columns:30px minmax(0,1fr);column-gap
 nav.top .menu a span{grid-row:span 2;font:600 12px/1.6 "IBM Plex Mono",monospace;color:var(--acc)}
 nav.top .menu a small{font:400 11px/1.4 "IBM Plex Mono",monospace;color:var(--mute)}
 nav.top .menu a:hover,nav.top .menu a:focus-visible{background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink)}
-@media (prefers-reduced-motion:reduce){.menu,.dd button i{transition:none}}
+@media (prefers-reduced-motion:reduce){.menu,.dd button i,.pin b,.pin .tip{transition:none}}
+
+.lbw{font-size:11px;color:var(--mute);letter-spacing:.1em;text-transform:uppercase;margin-right:2px}
+.menu .mh{margin:8px 10px 2px;font:600 10px "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.menu .mh:first-child{margin-top:4px}
+/* ---------- sites map ---------- */
+.sites{padding:clamp(24px,4vw,56px) 0 0}
+.mapgrid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:18px}
+.maphead{display:flex;justify-content:space-between;gap:12px;font-size:11px;letter-spacing:.12em;color:var(--mute);padding:0 0 8px}
+.mapbox,.eubox{position:relative;background:var(--sheet);color:#1d1c19;overflow:hidden}
+.mapbox{aspect-ratio:800/420}.eubox{aspect-ratio:300/260}
+.mapbox::after,.eubox::after{content:"";position:absolute;inset:0;background:var(--grain);opacity:.35;mix-blend-mode:multiply;pointer-events:none}
+.mapart{position:absolute;inset:0;width:100%;height:100%}
+.mapart .coast{fill:none;stroke:#1d1c19;stroke-width:1.6}
+.mapart .canal{fill:none;stroke:#6d7680;stroke-width:5;stroke-linecap:round;opacity:.55}
+.mapart .rail{fill:none;stroke:#1d1c19;stroke-width:1.2;stroke-dasharray:6 5;opacity:.6}
+.mapart .old{fill:#d6cfbd;stroke:#1d1c19;stroke-width:.8;stroke-dasharray:2 3}
+.mapart .stn{fill:#1d1c19}
+.mapart .lbl{font:500 10px "IBM Plex Mono",monospace;letter-spacing:.14em;fill:#6a675e}
+.pin{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);z-index:2;text-decoration:none;color:#fff}
+.pin b{display:flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 9px;border-radius:17px;background:var(--acc);font:700 12px "IBM Plex Mono",monospace;box-shadow:0 0 0 5px color-mix(in srgb,var(--acc) 25%,transparent);transition:transform .3s var(--ease);white-space:nowrap}
+.pin:hover b,.pin:focus-visible b{transform:scale(1.12)}
+.pin .tip{position:absolute;left:50%;bottom:calc(100% + 12px);transform:translate(-50%,6px);width:max-content;max-width:220px;background:#1d1c19;color:#f1ede4;padding:8px 11px;font:400 12px/1.4 Inter,sans-serif;opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s;pointer-events:none}
+.pin .tip em{display:block;font:600 10px "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;font-style:normal;color:#c9c4b3;margin-bottom:2px}
+.pin:hover .tip,.pin:focus-visible .tip{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.city{position:absolute;left:var(--x);top:var(--y);transform:translate(26px,-50%);font-size:10px;letter-spacing:.14em;color:#6a675e;z-index:1}
+.side{display:flex;flex-direction:column;gap:18px}
+.nosite{border-top:1.5px solid var(--ink);padding-top:10px;display:grid;gap:4px}
+.nosite p{margin:0 0 4px;font-size:11px;letter-spacing:.12em;color:var(--mute)}
+.nosite a{display:flex;gap:10px;text-decoration:none;font:500 14px/1.4 "Space Grotesk",sans-serif;padding:6px 0}
+.nosite a span{font:600 12px/1.6 "IBM Plex Mono",monospace;color:var(--acc)}
+.nosite a:hover{color:var(--acc)}
 
 /* ---------- the file stack ---------- */
 .stack{display:flex;height:clamp(560px,calc(100svh - 52px),900px);padding-right:28px;isolation:isolate}
@@ -159,7 +190,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .ear{display:none}
   .lab{writing-mode:horizontal-tb;flex-direction:column;top:50%;transform:translateY(-50%);left:62px;gap:4px}
   .no{bottom:auto;top:50%;transform:translateY(-50%);left:16px;font-size:22px}
-  .intro-strip .wrap,.intro,.tx{grid-template-columns:minmax(0,1fr)}
+  .intro-strip .wrap,.intro,.tx,.mapgrid{grid-template-columns:minmax(0,1fr)}
+  .lbw{display:none}
   .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
   .about .cols{grid-template-columns:minmax(0,1fr)}
   .menu{right:auto;left:50%;translate:-50% 0;min-width:min(300px,86vw)}
@@ -183,7 +215,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <div class="progress" aria-hidden="true"></div>
 <nav class="top" aria-label="Main"><div class="wrap">
   <a class="brand" href="#top">Yung-Ching Chang / Archive</a>
-  <div class="links"><a class="big" href="#works">Works</a><div class="dd"><button type="button" aria-expanded="false" aria-controls="m2024">2024<i aria-hidden="true">▾</i></button><div class="menu" id="m2024"><a href="#fudingjin"><span>01</span>Historical Imagination of Fudingjin<small>Y1 · Fall 2024</small></a><a href="#finding-my-place"><span>02</span>Finding My Place<small>Y1 · Fall 2024</small></a><a href="#the-cube"><span>03</span>The Cube<small>Y1 · Fall 2024</small></a></div></div><div class="dd"><button type="button" aria-expanded="false" aria-controls="m2025">2025<i aria-hidden="true">▾</i></button><div class="menu" id="m2025"><a href="#teahouse"><span>04</span>A Teahouse beneath the Sky<small>Y1 · Spring 2025</small></a><a href="#living-cells"><span>05</span>Living Cells<small>Summer 2025 · Venice</small></a><a href="#sanctuary"><span>06</span>The Sanctuary of Withdrawal<small>Y2 · Fall 2025</small></a><a href="#punch-and-clip"><span>07</span>Punch &amp; Clip<small>Y2 · Fall 2025</small></a></div></div><div class="dd"><button type="button" aria-expanded="false" aria-controls="m2026">2026<i aria-hidden="true">▾</i></button><div class="menu" id="m2026"><a href="#thermal-tectonics"><span>08</span>Thermal Tectonics<small>Winter 2026</small></a><a href="#body-as-key"><span>09</span>The Body as Key<small>Y2 · Spring 2026</small></a><a href="#run-in-the-classroom"><span>10</span>Run in the Classroom<small>Y2 · Spring 2026</small></a><a href="#anping"><span>11</span>Anping: Brick by Brick<small>Summer 2026</small></a></div></div><a class="big" href="#about">About</a></div>
+  <div class="links"><span class="lbw mono">Works</span><div class="dd"><button type="button" aria-expanded="false" aria-controls="m-year">Year<i aria-hidden="true">▾</i></button><div class="menu" id="m-year"><p class="mh">2024</p><a href="#fudingjin"><span>01</span>Historical Imagination of Fudingjin<small>Y1 · Fall 2024</small></a><a href="#finding-my-place"><span>02</span>Finding My Place<small>Y1 · Fall 2024</small></a><a href="#the-cube"><span>03</span>The Cube<small>Y1 · Fall 2024</small></a><p class="mh">2025</p><a href="#teahouse"><span>04</span>A Teahouse beneath the Sky<small>Y1 · Spring 2025</small></a><a href="#living-cells"><span>05</span>Living Cells<small>Summer 2025 · Venice</small></a><a href="#sanctuary"><span>06</span>The Sanctuary of Withdrawal<small>Y2 · Fall 2025</small></a><a href="#punch-and-clip"><span>07</span>Punch &amp; Clip<small>Y2 · Fall 2025</small></a><p class="mh">2026</p><a href="#thermal-tectonics"><span>08</span>Thermal Tectonics<small>Winter 2026</small></a><a href="#body-as-key"><span>09</span>The Body as Key<small>Y2 · Spring 2026</small></a><a href="#run-in-the-classroom"><span>10</span>Run in the Classroom<small>Y2 · Spring 2026</small></a><a href="#anping"><span>11</span>Anping: Brick by Brick<small>Summer 2026</small></a></div></div><div class="dd"><button type="button" aria-expanded="false" aria-controls="m-type">Type<i aria-hidden="true">▾</i></button><div class="menu" id="m-type"><p class="mh">Studio</p><a href="#fudingjin"><span>01</span>Historical Imagination of Fudingjin<small>Y1 · Fall 2024</small></a><a href="#finding-my-place"><span>02</span>Finding My Place<small>Y1 · Fall 2024</small></a><a href="#the-cube"><span>03</span>The Cube<small>Y1 · Fall 2024</small></a><a href="#teahouse"><span>04</span>A Teahouse beneath the Sky<small>Y1 · Spring 2025</small></a><a href="#sanctuary"><span>06</span>The Sanctuary of Withdrawal<small>Y2 · Fall 2025</small></a><a href="#punch-and-clip"><span>07</span>Punch &amp; Clip<small>Y2 · Fall 2025</small></a><a href="#body-as-key"><span>09</span>The Body as Key<small>Y2 · Spring 2026</small></a><a href="#run-in-the-classroom"><span>10</span>Run in the Classroom<small>Y2 · Spring 2026</small></a><p class="mh">Workshops</p><a href="#living-cells"><span>05</span>Living Cells<small>Summer 2025 · Venice</small></a><a href="#thermal-tectonics"><span>08</span>Thermal Tectonics<small>Winter 2026</small></a><a href="#anping"><span>11</span>Anping: Brick by Brick<small>Summer 2026</small></a></div></div><div class="dd"><button type="button" aria-expanded="false" aria-controls="m-scale">Scale<i aria-hidden="true">▾</i></button><div class="menu" id="m-scale"><p class="mh">Objects &amp; installations</p><a href="#fudingjin"><span>01</span>Historical Imagination of Fudingjin<small>Y1 · Fall 2024</small></a><a href="#finding-my-place"><span>02</span>Finding My Place<small>Y1 · Fall 2024</small></a><a href="#the-cube"><span>03</span>The Cube<small>Y1 · Fall 2024</small></a><a href="#punch-and-clip"><span>07</span>Punch &amp; Clip<small>Y2 · Fall 2025</small></a><a href="#body-as-key"><span>09</span>The Body as Key<small>Y2 · Spring 2026</small></a><p class="mh">Buildings</p><a href="#teahouse"><span>04</span>A Teahouse beneath the Sky<small>Y1 · Spring 2025</small></a><a href="#sanctuary"><span>06</span>The Sanctuary of Withdrawal<small>Y2 · Fall 2025</small></a><a href="#run-in-the-classroom"><span>10</span>Run in the Classroom<small>Y2 · Spring 2026</small></a><p class="mh">Research &amp; city</p><a href="#living-cells"><span>05</span>Living Cells<small>Summer 2025 · Venice</small></a><a href="#thermal-tectonics"><span>08</span>Thermal Tectonics<small>Winter 2026</small></a><a href="#anping"><span>11</span>Anping: Brick by Brick<small>Summer 2026</small></a></div></div><a class="big" href="#map">Map</a><a class="big" href="#about">About</a></div>
 </div></nav>
 
 <header id="top">
@@ -268,6 +300,35 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <h2>I draw by hand, build models, film and simulate climate — to find out how bodies, thresholds and everyday objects shape the way we share space.</h2>
     <p>Eleven projects from my first three years at National Cheng Kung University, in the order I made them: from hand-drawn studies of a Tainan hill to international workshops in Venice and Anping.</p>
     <div class="contact"><span>arielislucky@gmail.com</span><a href="#works">Open the files ↓</a></div>
+  </div>
+</div></section>
+
+<section class="sites" id="map"><div class="wrap">
+  <div class="sec-h"><h2>Sites</h2><span>Where the work happened · tap a number to open the project</span></div>
+  <div class="mapgrid">
+    <div class="tainan rv"><div class="maphead mono"><span>TAINAN, TAIWAN</span><span>schematic · not to scale</span></div><div class="mapbox"><svg viewBox="0 0 800 420" aria-hidden="true" class="mapart">
+<path d="M58 0 C46 70 40 120 44 170 C48 230 36 300 30 420" class="coast"/>
+<text x="10" y="300" class="lbl" transform="rotate(-90 14 300)">TAIWAN STRAIT</text>
+<path d="M44 238 C120 236 170 232 230 250 C300 270 360 262 430 262 C460 262 476 268 486 262" class="canal"/>
+<text x="250" y="284" class="lbl">CANAL</text>
+<path d="M667 0 L667 420" class="rail"/><text x="676" y="380" class="lbl">RAILWAY</text>
+<circle cx="667" cy="241" r="4" class="stn"/><text x="676" y="246" class="lbl">TAINAN STN</text>
+<path d="M455 150 C520 120 640 140 655 205 C668 270 640 360 560 375 C480 390 440 320 436 260 C432 205 440 165 455 150 Z" class="old"/>
+<text x="470" y="360" class="lbl">OLD CITY</text>
+<text x="70" y="196" class="lbl">ANPING</text>
+</svg><a class="pin" href="#fudingjin" style="--x:82.67%;--y:44.74%" aria-label="Fudingjin hill: Historical Imagination of Fudingjin / Finding My Place"><b>01 · 02</b><span class="tip"><em>Fudingjin hill</em>Historical Imagination of Fudingjin / Finding My Place</span></a><a class="pin" href="#sanctuary" style="--x:73.33%;--y:19.74%" aria-label="Yongxiang, North District: The Sanctuary of Withdrawal"><b>06</b><span class="tip"><em>Yongxiang, North District</em>The Sanctuary of Withdrawal</span></a><a class="pin" href="#teahouse" style="--x:60.67%;--y:58.68%" aria-label="Xinyi Street: A Teahouse beneath the Sky"><b>04</b><span class="tip"><em>Xinyi Street</em>A Teahouse beneath the Sky</span></a><a class="pin" href="#body-as-key" style="--x:72.27%;--y:77.63%" aria-label="Confucius Temple: The Body as Key / Run in the Classroom"><b>09 · 10</b><span class="tip"><em>Confucius Temple</em>The Body as Key / Run in the Classroom</span></a><a class="pin" href="#anping" style="--x:14.67%;--y:50.00%" aria-label="Anping old settlement: Anping: Brick by Brick"><b>11</b><span class="tip"><em>Anping old settlement</em>Anping: Brick by Brick</span></a></div></div>
+    <div class="side">
+      <div class="europe rv"><div class="maphead mono"><span>EUROPE</span><span>workshop &amp; case study</span></div>
+        <div class="eubox"><svg viewBox="0 0 300 260" aria-hidden="true" class="mapart"><path d="M170 52 L148 214" class="rail"/></svg>
+          <a class="pin" href="#teahouse" style="--x:57%;--y:20%" aria-label="Berlin: Jewish Museum case study, A Teahouse beneath the Sky"><b>04</b><span class="tip"><em>Berlin</em>Jewish Museum — case study for A Teahouse beneath the Sky</span></a>
+          <a class="pin" href="#living-cells" style="--x:49%;--y:82%" aria-label="Venice: Living Cells"><b>05</b><span class="tip"><em>Venice</em>Living Cells — S. Giovanni Nuovo, Island VI</span></a>
+          <span class="city mono" style="--x:57%;--y:20%">BERLIN</span><span class="city mono" style="--x:49%;--y:82%">VENICE</span>
+        </div></div>
+      <div class="nosite rv"><p class="mono">NO FIXED SITE</p>
+        <a href="#the-cube"><span>03</span>The Cube — material studies</a>
+        <a href="#punch-and-clip"><span>07</span>Punch &amp; Clip — object transformation</a>
+        <a href="#thermal-tectonics"><span>08</span>Thermal Tectonics — street-house typology</a></div>
+    </div>
   </div>
 </div></section>
 
