@@ -87,7 +87,8 @@ nav.top .menu a:hover,nav.top .menu a:focus-visible{background:color-mix(in srgb
 .nosite a:hover{color:var(--acc)}
 
 .lmap{aspect-ratio:800/460;background:var(--sheet);position:relative;z-index:0}
-.lmap .leaflet-tile-pane{filter:sepia(.9) hue-rotate(165deg) saturate(1.5) brightness(.97) contrast(.92)}
+.lmap .leaflet-tile-pane{filter:sepia(.55) hue-rotate(170deg) saturate(1.8) brightness(1.02) contrast(1.05)}
+.lmap.osm .leaflet-tile-pane{filter:grayscale(1) sepia(.5) hue-rotate(170deg) saturate(1.6) contrast(.9) brightness(1.05)}
 .lmap::after{content:"";position:absolute;inset:0;background:var(--grain);opacity:.3;mix-blend-mode:multiply;pointer-events:none;z-index:450}
 .lmap .leaflet-control-attribution{font:400 10px Inter,sans-serif;background:rgba(241,237,228,.85)}
 .lmap .leaflet-control-zoom a{color:#1d1c19;font-family:"IBM Plex Mono",monospace}
@@ -509,10 +510,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         const L = window.L;
         live.hidden = false; fall.hidden = true;
         const map = L.map('lmap', { scrollWheelZoom: false, zoomSnap: 0.25, attributionControl: true });
-        L.tileLayer('https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png', {
-          maxZoom: 19, subdomains: 'abcd',
-          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
+        // basemap: Esri light-grey canvas (no labels, no key); falls back to OpenStreetMap if it fails
+        const esri = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+          maxZoom: 19, maxNativeZoom: 16,
+          attribution: 'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         }).addTo(map);
+        let fails = 0;
+        esri.on('tileerror', () => {
+          if (++fails === 4) {
+            map.removeLayer(esri);
+            document.getElementById('lmap').classList.add('osm');
+            L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19,
+              attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
+          }
+        });
         const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
         for (const p of data) {
           const m = L.marker([p.lat, p.lon], { icon: L.divIcon({ className: 'lpin', html: '<b>' + esc(p.nums) + '</b>', iconSize: [0, 0] }), keyboard: true, title: p.place + ': ' + p.title, riseOnHover: true }).addTo(map);
