@@ -126,6 +126,16 @@ nav.top .menu a[aria-current=true]{color:var(--acc)}
 .steps .sc{font-size:13px;line-height:1.35;color:var(--mute)}
 @media (max-width:600px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps li::after{display:none}}
 
+.howi{border-top:1.5px solid var(--ink);margin-top:clamp(40px,5vw,72px);padding-top:clamp(24px,3vw,40px);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(20px,3vw,44px)}
+.howi h3,.tool h4{font:600 11px "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:0 0 12px}
+.howi .lead{font:700 clamp(20px,2vw,26px)/1.25 "Space Grotesk","Noto Sans TC",Inter,sans-serif;margin:0 0 14px;border-left:3px solid var(--acc);padding-left:14px}
+.howi p{margin:0 0 10px;font-size:15px}
+.tool{margin-bottom:28px}.tool .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:10px}
+.tool img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--sheet)}
+.tool figure{margin:0}.tool figcaption{font-size:12px;color:var(--mute);margin-top:4px}
+.tool .wide img{aspect-ratio:2.1/1}.tool p{font-size:14px;margin:0}
+@media (max-width:760px){.howi{grid-template-columns:minmax(0,1fr)}.tool .row{grid-template-columns:minmax(0,1fr)}}
+
 /* ---------- the file stack ---------- */
 .stack{display:flex;height:clamp(560px,calc(100svh - 52px),900px);padding-right:28px;isolation:isolate}
 .spine{position:relative;flex:0 0 clamp(260px,25vw,360px);background:var(--graphite);color:#f2efe8;z-index:60;display:flex;flex-direction:column;justify-content:space-between;padding:30px 26px 24px;box-shadow:10px 0 22px -8px rgba(0,0,0,.4)}
@@ -523,6 +533,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     </ul></div>
   </div>
   </div>
+  <div class="howi rv"><div><h3>How I work</h3><p class="lead">I draw, I travel, and I bring what I sense in places into architecture.</p><p>I like to approach each brief in a different way — by hand drawing, model-making, collage, or code. I also build my own design tools, so that the process itself becomes something to explore.</p><p>I am looking to join a practice that is driven by research, unafraid to experiment, collaborative across disciplines, and able to turn bold ideas into built work — and to learn there how a concept becomes a building, step by step.</p><p>I hope to grow a lot along the way, and to bring a spark of my own culture and creativity to the team.</p></div><div><h3>Tools I build</h3><div class="tool"><div class="row"><figure><img src="img/t382f3f5bdc.jpg" alt="Cadastral map — footprints and storeys" loading="lazy"><figcaption>Cadastral map — footprints and storeys</figcaption></figure><figure><img src="img/tc7624c3687.jpg" alt="Grasshopper definition, colour-coded for others" loading="lazy"><figcaption>Grasshopper definition, colour-coded for others</figcaption></figure><figure><img src="img/tddd3a00d25.jpg" alt="Site massing, generated in one click" loading="lazy"><figcaption>Site massing, generated in one click</figcaption></figure></div><p><b>01 · Site-model generator</b> — Grasshopper. Reads building heights and footprints from cadastral maps and builds the context model in one step. Adapted from an online tutorial, rebuilt for Rhino 8, and open-sourced for younger students in my department.</p></div><div class="tool"><figure class="wide"><img src="img/tddf75eb74c.jpg" alt="SketchUp urban-boundary toolkit" loading="lazy"></figure><p style="margin-top:10px"><b>02 · Urban-boundary toolkit</b> — SketchUp plug-ins, AI-assisted, 2026. Made for my Year 3 studio on urban boundaries: it traces the outlines of neighbouring buildings to carve setbacks, then splits floors and assigns façade materials and column grids automatically.</p></div></div></div>
 </div></section>
 </main>
 

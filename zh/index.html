@@ -126,6 +126,16 @@ nav.top .menu a[aria-current=true]{color:var(--acc)}
 .steps .sc{font-size:13px;line-height:1.35;color:var(--mute)}
 @media (max-width:600px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps li::after{display:none}}
 
+.howi{border-top:1.5px solid var(--ink);margin-top:clamp(40px,5vw,72px);padding-top:clamp(24px,3vw,40px);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(20px,3vw,44px)}
+.howi h3,.tool h4{font:600 11px "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:0 0 12px}
+.howi .lead{font:700 clamp(20px,2vw,26px)/1.25 "Space Grotesk","Noto Sans TC",Inter,sans-serif;margin:0 0 14px;border-left:3px solid var(--acc);padding-left:14px}
+.howi p{margin:0 0 10px;font-size:15px}
+.tool{margin-bottom:28px}.tool .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:10px}
+.tool img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--sheet)}
+.tool figure{margin:0}.tool figcaption{font-size:12px;color:var(--mute);margin-top:4px}
+.tool .wide img{aspect-ratio:2.1/1}.tool p{font-size:14px;margin:0}
+@media (max-width:760px){.howi{grid-template-columns:minmax(0,1fr)}.tool .row{grid-template-columns:minmax(0,1fr)}}
+
 /* ---------- the file stack ---------- */
 .stack{display:flex;height:clamp(560px,calc(100svh - 52px),900px);padding-right:28px;isolation:isolate}
 .spine{position:relative;flex:0 0 clamp(260px,25vw,360px);background:var(--graphite);color:#f2efe8;z-index:60;display:flex;flex-direction:column;justify-content:space-between;padding:30px 26px 24px;box-shadow:10px 0 22px -8px rgba(0,0,0,.4)}
@@ -523,6 +533,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     </ul></div>
   </div>
   </div>
+  <div class="howi rv"><div><h3>我的工作方式</h3><p class="lead">我喜歡畫畫，也喜歡旅行，習慣把身體走過、看過、感受過的經驗帶進設計裡。</p><p>每個題目，我都想試試不同的方法：手繪、模型、拼貼，或是程式。我也自己做設計工具，讓設計的過程本身也能被探索。</p><p>我希望加入一間以研究驅動設計、勇於實驗、重視跨領域合作，並能把想法真正蓋出來的事務所，在實際專案中學習從概念走到構造的每一步。</p><p>我期待在那裡快速成長，也希望我的文化背景與創意，能為團隊帶來一點不一樣的火花。</p></div><div><h3>我做的工具</h3><div class="tool"><div class="row"><figure><img src="../img/t382f3f5bdc.jpg" alt="地籍圖：建築邊界與樓層" loading="lazy"><figcaption>地籍圖：建築邊界與樓層</figcaption></figure><figure><img src="../img/tc7624c3687.jpg" alt="Grasshopper 程式，以顏色分區方便他人使用" loading="lazy"><figcaption>Grasshopper 程式，以顏色分區方便他人使用</figcaption></figure><figure><img src="../img/tddd3a00d25.jpg" alt="一鍵生成的基地量體" loading="lazy"><figcaption>一鍵生成的基地量體</figcaption></figure></div><p><b>01 · 基地模型產生器</b> — Grasshopper。讀取地籍圖上的樓高與建築邊界，一步生成周邊量體模型。改寫自線上教學，依自己的理解為 Rhino 8 重新建構，並開源給系上學弟妹使用。</p></div><div class="tool"><figure class="wide"><img src="../img/tddf75eb74c.jpg" alt="SketchUp 都市邊界工具組" loading="lazy"></figure><p style="margin-top:10px"><b>02 · 都市邊界工具組</b> — SketchUp 插件，與 AI 協作開發，2026。為大三「都市邊界刻印」設計而做：拓印鄰房輪廓產生內退，並自動分層、配置立面材質與柱網。</p></div></div></div>
 </div></section>
 </main>
 
